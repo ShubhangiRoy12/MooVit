@@ -222,6 +222,8 @@
       } else {
         localStorage.removeItem('rememberedEmail');
       }
+      localStorage.setItem('userLoggedIn', 'true');
+      localStorage.setItem('userEmail', email);
       // If all validations pass, redirect
       window.location.href = 'main.html';
     });
