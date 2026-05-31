@@ -370,7 +370,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2025 Transport Co. | All Rights Reserved. | Designed with ❤️ for Excellence</p>
+      <p>© <span id="copyright-year"></span> MooVit | All Rights Reserved.</p>
     </div>
   </footer>
 <script>
@@ -427,6 +427,9 @@
   function closePopup(){
     popup.style.display = "none";
   }
+
+document.getElementById("copyright-year").textContent =
+new Date().getFullYear();
 </script>
 
 </body>

@@ -223,10 +223,14 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 Road Safety Awareness. All rights reserved.</p>
+            <p>&copy;<span id="copyright-year"></span> Road Safety Awareness. All rights reserved.</p>
         </div>
     </footer>
 
     <script src="script.js"></script>
+    <script>
+    document.getElementById("copyright-year").textContent =
+    new Date().getFullYear();
+    </script>
 </body>
 </html>

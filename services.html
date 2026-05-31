@@ -854,11 +854,15 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2025 MooVit Transport Solutions | All Rights Reserved | Connecting Communities, Enabling
+                <p>&copy; <span id="copyright-year"></span> MooVit Transport Solutions | All Rights Reserved | Connecting Communities, Enabling
                     Mobility</p>
             </div>
         </div>
     </footer>
+    <script>
+    document.getElementById("copyright-year").textContent =
+    new Date().getFullYear();
+    </script>
 </body>
 
 </html>
