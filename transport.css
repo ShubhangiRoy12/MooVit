@@ -264,6 +264,14 @@ a, button, input, .card {
   background: var(--header-border);
 }
 
+.auth-links,
+.user-menu,
+.mobile-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .btn-text {
   color: var(--text-primary);
   text-decoration: none;
@@ -290,6 +298,41 @@ a, button, input, .card {
 .btn-header-cta:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.user-email {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.logout-btn {
+  border: 1px solid var(--header-border);
+  background: var(--search-bg);
+  color: var(--text-primary);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.logout-btn:hover {
+  background: var(--button-primary);
+  color: white;
+  transform: translateY(-1px);
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .theme-toggle {
@@ -433,6 +476,11 @@ a, button, input, .card {
 .mobile-auth {
   display: flex;
   gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.mobile-user {
+  flex-direction: column;
   margin-top: 2rem;
 }
 

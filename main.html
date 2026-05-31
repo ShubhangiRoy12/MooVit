@@ -195,6 +195,19 @@
 
         .theme-toggle:focus { outline: none; box-shadow: 0 0 0 4px rgba(249,115,22,0.12); }
 
+        .user-email {
+            max-width: 240px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--gray-600);
+            font-weight: 700;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            background: var(--surface-2);
+            border: 1px solid var(--surface-border);
+        }
+
         /* Main Container */
         .main-container {
             max-width: 1400px;
@@ -611,7 +624,8 @@
                     <i class="fas fa-moon" aria-hidden="true"></i>
                     <span class="visually-hidden">Toggle theme</span>
                 </button>
-                <a href="login.html">
+                <span class="user-email" id="dashboardUserEmail" hidden></span>
+                <a href="index.html" id="logoutLink">
                     <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
                     Logout
                 </a>
@@ -947,6 +961,8 @@
     <script>
     (function(){
         const toggle = document.getElementById('theme-toggle');
+        const emailDisplay = document.getElementById('dashboardUserEmail');
+        const logoutLink = document.getElementById('logoutLink');
         const storageKey = 'moovit-theme';
         const lightClass = 'theme-light';
 
@@ -965,6 +981,19 @@
         }
 
         function init(){
+            const userEmail = localStorage.getItem('userEmail');
+            if(emailDisplay && userEmail){
+                emailDisplay.textContent = userEmail;
+                emailDisplay.hidden = false;
+            }
+
+            if(logoutLink){
+                logoutLink.addEventListener('click', function(){
+                    localStorage.removeItem('userLoggedIn');
+                    localStorage.removeItem('userEmail');
+                });
+            }
+
             let theme = localStorage.getItem(storageKey);
             if(!theme){
                 theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';

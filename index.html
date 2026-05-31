@@ -69,8 +69,14 @@
           <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
         </button>
         <div class="auth-divider"></div>
-        <a href="#" onclick="openLoginPopup(event)" class="btn-text">Login</a>
-        <a href="#" onclick="openSignupPopup(event)" class="btn-header-cta">Sign Up</a>
+        <div class="auth-links" id="authLinks">
+          <a href="#" onclick="openLoginPopup(event)" class="btn-text">Login</a>
+          <a href="#" onclick="openSignupPopup(event)" class="btn-header-cta">Sign Up</a>
+        </div>
+        <div class="user-menu" id="userMenu" hidden>
+          <span class="user-email" id="userEmailDisplay"></span>
+          <button type="button" class="logout-btn" onclick="logoutUser()">Logout</button>
+        </div>
         <button class="mobile-toggle"><span class="bar"></span><span class="bar"></span><span
             class="bar"></span></button>
       </div>
@@ -81,8 +87,12 @@
       <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
         <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
       </button>
-      <div class="mobile-auth"><a href="#" onclick="openLoginPopup(event)">Login</a><a href="#"
+      <div class="mobile-auth" id="mobileAuthLinks"><a href="#" onclick="openLoginPopup(event)">Login</a><a href="#"
           onclick="openSignupPopup(event)">Sign Up</a></div>
+      <div class="mobile-user" id="mobileUserMenu" hidden>
+        <span class="user-email" id="mobileUserEmailDisplay"></span>
+        <button type="button" class="logout-btn" onclick="logoutUser()">Logout</button>
+      </div>
     </div>
   </header>
 
@@ -242,7 +252,7 @@
           <button type="submit" class="login-submit-btn" style="margin-top:1.5rem;">Login</button>
         </form>
         <p style="text-align:center; color:#94a3b8; font-size:0.9rem; margin-top: 1rem;">
-          New here? <a href="#" onclick="openSignupPopup(event); closeLoginPopup();"
+          New here? <a href="#" onclick="closeLoginPopup(); openSignupPopup(event);"
             style="color:#2563eb; font-weight:600;">Create Account</a>
         </p>
         <p style="text-align:center; margin-top:0.5rem;">
@@ -462,6 +472,39 @@
     const body = document.body;
     const themeButtons = document.querySelectorAll('.theme-toggle');
 
+    function renderAuthState() {
+      const loggedIn = localStorage.getItem('userLoggedIn') === 'true';
+      const email = localStorage.getItem('userEmail') || '';
+      const authLinks = document.getElementById('authLinks');
+      const userMenu = document.getElementById('userMenu');
+      const userEmailDisplay = document.getElementById('userEmailDisplay');
+      const mobileAuthLinks = document.getElementById('mobileAuthLinks');
+      const mobileUserMenu = document.getElementById('mobileUserMenu');
+      const mobileUserEmailDisplay = document.getElementById('mobileUserEmailDisplay');
+
+      if (authLinks) authLinks.hidden = loggedIn;
+      if (mobileAuthLinks) mobileAuthLinks.hidden = loggedIn;
+      if (userMenu) userMenu.hidden = !loggedIn;
+      if (mobileUserMenu) mobileUserMenu.hidden = !loggedIn;
+      if (userEmailDisplay) userEmailDisplay.textContent = email;
+      if (mobileUserEmailDisplay) mobileUserEmailDisplay.textContent = email;
+    }
+
+    function setLoggedInUser(email) {
+      localStorage.setItem('userLoggedIn', 'true');
+      localStorage.setItem('userEmail', email);
+      renderAuthState();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('userLoggedIn');
+      localStorage.removeItem('userEmail');
+      renderAuthState();
+      window.location.href = 'index.html';
+    }
+
+    renderAuthState();
+
     function applyTheme(theme) {
       root.setAttribute('data-theme', theme);
       body.setAttribute('data-theme', theme);
@@ -592,7 +635,8 @@
         const submitBtn = this.querySelector('.login-submit-btn');
         submitBtn.textContent = 'Logging in...';
         submitBtn.disabled = true;
-        setTimeout(() => { window.location.href = '/index.html'; }, 1000);
+        setLoggedInUser(email);
+        setTimeout(() => { window.location.href = 'index.html'; }, 1000);
       });
     }
 
@@ -622,10 +666,8 @@
         submitBtn.textContent = 'Creating Account...';
         submitBtn.disabled = true;
         setTimeout(() => {
-          closeAllModals();
-          openLoginPopup();
-          document.getElementById('popup-error-msg').style.color = '#10b981';
-          document.getElementById('popup-error-msg').textContent = 'Account created!';
+          setLoggedInUser(email);
+          window.location.href = 'index.html';
         }, 1500);
       });
     }
@@ -721,7 +763,8 @@
       window.closeAllModals();
     };
 
-    window.openLoginPopup = function () {
+    window.openLoginPopup = function (event) {
+      if (event) event.preventDefault();
       window.openModal('loginModal');
     };
 
@@ -733,13 +776,17 @@
       window.closeAllModals();
     };
 
-    window.openSignupPopup = function () {
+    window.openSignupPopup = function (event) {
+      if (event) event.preventDefault();
       window.openModal('signupModal');
     };
 
-    window.openAdminPopup = function () {
+    window.openAdminPopup = function (event) {
+      if (event) event.preventDefault();
       window.openModal('adminModal');
     };
+
+    window.logoutUser = logoutUser;
   </script>
 </body>
 
