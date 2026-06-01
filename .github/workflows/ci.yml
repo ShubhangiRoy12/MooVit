@@ -3,7 +3,6 @@ name: Frontend CI
 on:
   push:
     branches: [main]
-
   pull_request:
     branches: [main]
 
@@ -15,20 +14,24 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install Linting Tools
+        run: |
+          npm install -g htmlhint eslint@8
+
       - name: Validate HTML Files
         run: |
-          echo "Checking HTML files..."
-          find . -name "*.html"
-
-      - name: Validate CSS Files
-        run: |
-          echo "Checking CSS files..."
-          find . -name "*.css"
+          echo "Linting HTML files..."
+          htmlhint "**/*.html"
 
       - name: Validate JavaScript Files
         run: |
-          echo "Checking JS files..."
-          find . -name "*.js"
+          echo "Linting JavaScript files..."
+          eslint "**/*.js"
 
       - name: CI Passed
         run: echo "Frontend validation completed successfully."
