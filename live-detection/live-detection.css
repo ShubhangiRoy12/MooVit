@@ -192,3 +192,62 @@ footer {
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
+
+/* Controls Panel Styling */
+.controls-panel {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+    width: 100%;
+    max-width: 600px;
+}
+
+.control-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: var(--font-family);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.play-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.play-btn.paused {
+    background-color: #f97316;
+}
+
+.play-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.audio-btn {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.audio-btn.muted {
+    background-color: #64748b;
+}
+
+.audio-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.control-icon {
+    font-size: 1.2rem;
+}

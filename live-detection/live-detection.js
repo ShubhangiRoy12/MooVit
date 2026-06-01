@@ -4,6 +4,8 @@ const ctx = canvas.getContext('2d');
 const wrapper = document.getElementById('wrapper');
 let lastSpoken = {};
 const speakDelay = 4000; // Delay between speaking the same label (ms)
+let isDetecting = true;
+let isMuted = false;
 
 // Cache the model so retries don't re-download it.
 let cachedModel = null;
@@ -161,6 +163,8 @@ async function start() {
     };
 
     async function detectFrame() {
+        if (!isDetecting) return;
+
         // Detect objects in the current video frame.
         const predictions = await model.detect(video);
 
@@ -209,6 +213,7 @@ async function start() {
     }
 
     function speak(text) {
+        if (isMuted) return;
         const msg = new SpeechSynthesisUtterance();
         msg.text = `Detected ${text}`;
         msg.lang = 'en-US';
@@ -216,6 +221,49 @@ async function start() {
         window.speechSynthesis.speak(msg);
     }
 }
+
+// Global control handlers for play/pause and mute/unmute
+function toggleCamera() {
+    const btn = document.getElementById('toggle-camera');
+    if (isDetecting) {
+        isDetecting = false;
+        stopActiveStream();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (btn) {
+            btn.classList.add('paused');
+            btn.innerHTML = '<span class="control-icon">▶</span> Resume Detection';
+        }
+    } else {
+        isDetecting = true;
+        if (btn) {
+            btn.classList.remove('paused');
+            btn.innerHTML = '<span class="control-icon">⏸</span> Pause Detection';
+        }
+        start();
+    }
+}
+
+function toggleAudio() {
+    isMuted = !isMuted;
+    const btn = document.getElementById('toggle-audio');
+    if (btn) {
+        if (isMuted) {
+            btn.classList.add('muted');
+            btn.innerHTML = '<span class="control-icon">🔇</span> Voice Alerts: OFF';
+        } else {
+            btn.classList.remove('muted');
+            btn.innerHTML = '<span class="control-icon">🔊</span> Voice Alerts: ON';
+        }
+    }
+}
+
+// Clean up camera resources when navigating away or closing the tab
+window.addEventListener('beforeunload', () => {
+    stopActiveStream();
+});
+window.addEventListener('pagehide', () => {
+    stopActiveStream();
+});
 
 // Start the application.
 start();
