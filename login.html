@@ -216,13 +216,23 @@
         return;
       }
 
+      // Verify credentials against registered users
+      const users = JSON.parse(localStorage.getItem('moovit_users') || '[]');
+      const matchedUser = users.find(u => u.email === email && u.password === password);
+      if (!matchedUser) {
+        errorMsg.textContent = 'Invalid email or password. Please try again or register.';
+        return;
+      }
+
       // handle remember me
       if (remember) {
         localStorage.setItem('rememberedEmail', email);
       } else {
         localStorage.removeItem('rememberedEmail');
       }
-      // If all validations pass, redirect
+
+      // Store session and redirect
+      sessionStorage.setItem('moovit_session', JSON.stringify({ email: matchedUser.email, name: matchedUser.name }));
       window.location.href = 'main.html';
     });
 

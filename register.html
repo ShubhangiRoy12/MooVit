@@ -193,6 +193,15 @@
         return;
       }
 
+      // Store user credentials in localStorage
+      const users = JSON.parse(localStorage.getItem('moovit_users') || '[]');
+      if (users.some(u => u.email === email)) {
+        errorMsg.textContent = 'An account with this email already exists.';
+        return;
+      }
+      users.push({ name, email, password });
+      localStorage.setItem('moovit_users', JSON.stringify(users));
+
       // If all validations pass, redirect
       window.location.href = 'login.html';
     });
