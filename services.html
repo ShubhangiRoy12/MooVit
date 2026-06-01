@@ -508,6 +508,273 @@
                 transform: translateY(0);
             }
         }
+
+        /* Cargo Cost Estimator Section */
+        .estimator-section {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 4.5rem;
+            color: white;
+            box-shadow: var(--shadow-large);
+            text-align: left;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.6s ease forwards;
+            animation-delay: 0.1s;
+        }
+
+        .estimator-section h3 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .estimator-section h3 i {
+            color: var(--accent-orange);
+        }
+
+        .estimator-section p.sub {
+            font-size: 1rem;
+            opacity: 0.85;
+            margin-bottom: 2rem;
+        }
+
+        .estimator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .estimator-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .estimator-field label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .estimator-input {
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            outline: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .estimator-input:focus {
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+        }
+
+        .btn-calculate {
+            grid-column: 1 / -1;
+            padding: 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-orange), #ea580c);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 16px rgba(249, 115, 22, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1rem;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(249, 115, 22, 0.4);
+        }
+
+        /* Results Display */
+        .estimator-results {
+            display: none;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 20px;
+            padding: 2.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-top: 2rem;
+            animation: slideUp 0.5s ease forwards;
+        }
+
+        .results-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-item h4 {
+            font-size: 0.8rem;
+            opacity: 0.75;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-item p {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .result-item p span.curr {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--accent-orange);
+        }
+
+        /* Route Stepper */
+        .stepper-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 1.5rem;
+        }
+
+        .stepper-line {
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            right: 5%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.15);
+            z-index: 1;
+        }
+
+        .stepper-line-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-orange), var(--accent-green));
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 700;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-light);
+        }
+
+        .step-node.completed .step-dot {
+            background: var(--accent-orange);
+            border-color: var(--white);
+            color: white;
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+        }
+
+        .step-node.active .step-dot {
+            background: var(--accent-green);
+            border-color: var(--white);
+            color: white;
+            box-shadow: 0 0 15px rgba(5, 150, 105, 0.5);
+            animation: pulse-active-stepper 1.5s infinite;
+        }
+
+        @keyframes pulse-active-stepper {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .step-label {
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+        }
+
+        .step-node.active .step-label {
+            color: var(--accent-green);
+        }
+
+        .step-node.completed .step-label {
+            color: white;
+        }
+
+        .err-msg {
+            font-size: 0.8rem;
+            color: #ef4444;
+            font-weight: 500;
+            display: none;
+            margin-top: 0.25rem;
+        }
+
+        @media (max-width: 600px) {
+            .estimator-section {
+                padding: 1.75rem;
+            }
+            .stepper-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start;
+                padding-left: 2rem;
+            }
+            .stepper-line {
+                top: 5%;
+                bottom: 5%;
+                left: 38px;
+                width: 4px;
+                height: 90%;
+            }
+            .stepper-line-fill {
+                width: 100%;
+                height: 0%;
+            }
+            .step-node {
+                flex-direction: row;
+                gap: 1rem;
+            }
+            .step-label {
+                margin-top: 0;
+                text-align: left;
+            }
+        }
     </style>
 </head>
 
@@ -539,6 +806,92 @@
             <h2>Our Premium Services</h2>
             <p>Your comprehensive transportation management platform - streamlining logistics, enhancing safety, and
                 connecting communities through innovative mobility solutions.</p>
+        </section>
+
+        <!-- Cargo Cost Estimator Section -->
+        <section class="estimator-section">
+            <h3><i class="fas fa-calculator"></i> Cargo Shipping Cost Estimator</h3>
+            <p class="sub">Calculate base transit costs and view simulated route shipping stages dynamically.</p>
+            
+            <div class="estimator-grid">
+                <div class="estimator-field">
+                    <label for="shipOrigin">Origin City</label>
+                    <select id="shipOrigin" class="estimator-input">
+                        <option value="bhopal">Bhopal</option>
+                        <option value="indore">Indore</option>
+                        <option value="jabalpur">Jabalpur</option>
+                        <option value="gwalior">Gwalior</option>
+                    </select>
+                </div>
+                <div class="estimator-field">
+                    <label for="shipDest">Destination City</label>
+                    <select id="shipDest" class="estimator-input">
+                        <option value="mumbai">Mumbai</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="kolkata">Kolkata</option>
+                    </select>
+                </div>
+                <div class="estimator-field">
+                    <label for="shipWeight">Cargo Weight (kg)</label>
+                    <input type="number" id="shipWeight" class="estimator-input" placeholder="e.g. 50" min="1" value="50">
+                    <span class="err-msg" id="errWeight">Please enter a valid weight (min 1 kg).</span>
+                </div>
+                <div class="estimator-field">
+                    <label for="shipType">Transport Mode</label>
+                    <select id="shipType" class="estimator-input">
+                        <option value="ground">Standard (Ground Transport)</option>
+                        <option value="air">Express (Air Freight)</option>
+                        <option value="ocean">Economy (Ocean Freight)</option>
+                    </select>
+                </div>
+                <button class="btn-calculate" onclick="calculateShipping()">Calculate Cost & Route</button>
+            </div>
+
+            <!-- Results Output -->
+            <div class="estimator-results" id="estimatorResults">
+                <div class="results-summary">
+                    <div class="result-item">
+                        <h4>Calculated Cost</h4>
+                        <p><span class="curr">₹</span><span id="resCost">0</span></p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Estimated Duration</h4>
+                        <p id="resDuration">-</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Route Stage</h4>
+                        <p id="resRoute">-</p>
+                    </div>
+                </div>
+
+                <!-- Animated Route Stepper -->
+                <div style="margin-top: 2rem;">
+                    <h4 style="font-size: 0.8rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">Simulated Shipping Stages</h4>
+                    <div class="stepper-container">
+                        <div class="stepper-line">
+                            <div class="stepper-line-fill" id="stepperFill"></div>
+                        </div>
+                        <div class="step-node active" id="step1">
+                            <div class="step-dot">1</div>
+                            <span class="step-label">Ordered</span>
+                        </div>
+                        <div class="step-node" id="step2">
+                            <div class="step-dot">2</div>
+                            <span class="step-label">Processing</span>
+                        </div>
+                        <div class="step-node" id="step3">
+                            <div class="step-dot">3</div>
+                            <span class="step-label">In Transit</span>
+                        </div>
+                        <div class="step-node" id="step4">
+                            <div class="step-dot">4</div>
+                            <span class="step-label">Delivered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Services Grid -->
@@ -859,6 +1212,93 @@
             </div>
         </div>
     </footer>
-</body>
 
+    <!-- Interactive Stepper & Cost Calculator Scripts -->
+    <script>
+        function calculateShipping() {
+            const origin = document.getElementById('shipOrigin').value;
+            const destination = document.getElementById('shipDest').value;
+            const weight = parseFloat(document.getElementById('shipWeight').value);
+            const type = document.getElementById('shipType').value;
+            const errWeight = document.getElementById('errWeight');
+
+            if (!weight || weight <= 0) {
+                errWeight.style.display = 'block';
+                return;
+            } else {
+                errWeight.style.display = 'none';
+            }
+
+            // Simple mock distance factors between cities
+            const distances = {
+                'bhopal-mumbai': 780, 'bhopal-delhi': 750, 'bhopal-bangalore': 1450, 'bhopal-chennai': 1300, 'bhopal-kolkata': 1400,
+                'indore-mumbai': 600, 'indore-delhi': 800, 'indore-bangalore': 1300, 'indore-chennai': 1250, 'indore-kolkata': 1500,
+                'jabalpur-mumbai': 1000, 'jabalpur-delhi': 850, 'jabalpur-bangalore': 1200, 'jabalpur-chennai': 1150, 'jabalpur-kolkata': 1100,
+                'gwalior-mumbai': 1100, 'gwalior-delhi': 350, 'gwalior-bangalore': 1600, 'gwalior-chennai': 1500, 'gwalior-kolkata': 1250
+            };
+
+            const distanceKey = `${origin}-${destination}`;
+            const distance = distances[distanceKey] || 800; // default 800 km
+
+            // Base rate multiplier per kg per km
+            const rates = {
+                'ground': 0.15, // standard
+                'air': 0.65,    // express
+                'ocean': 0.08   // economy
+            };
+            const baseRate = rates[type] || 0.15;
+            let cost = baseRate * weight * distance;
+
+            // Apply a base minimum charge
+            if (cost < 250) cost = 250;
+            cost = Math.round(cost);
+
+            // Durations
+            const durations = {
+                'ground': `${Math.max(2, Math.round(distance / 400))} Days`,
+                'air': '1 Day (Express)',
+                'ocean': `${Math.max(5, Math.round(distance / 150))} Days`
+            };
+            const duration = durations[type] || '3 Days';
+
+            // Display results
+            document.getElementById('resCost').textContent = cost.toLocaleString('en-IN');
+            document.getElementById('resDuration').textContent = duration;
+            document.getElementById('resRoute').textContent = `${origin.toUpperCase()} ➔ ${destination.toUpperCase()}`;
+
+            // Stepper animation
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            const step3 = document.getElementById('step3');
+            const step4 = document.getElementById('step4');
+            const fill = document.getElementById('stepperFill');
+
+            // Reset
+            step1.className = 'step-node';
+            step2.className = 'step-node';
+            step3.className = 'step-node';
+            step4.className = 'step-node';
+            
+            // Render step stages
+            if (type === 'air') {
+                step1.classList.add('completed');
+                step2.classList.add('completed');
+                step3.classList.add('active');
+                fill.style.width = '66%';
+            } else if (type === 'ground') {
+                step1.classList.add('completed');
+                step2.classList.add('active');
+                fill.style.width = '33%';
+            } else {
+                step1.classList.add('active');
+                fill.style.width = '0%';
+            }
+
+            document.getElementById('estimatorResults').style.display = 'block';
+            
+            // Smooth scroll to results
+            document.getElementById('estimatorResults').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
 </html>
