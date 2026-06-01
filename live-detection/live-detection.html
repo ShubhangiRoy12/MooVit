@@ -27,6 +27,14 @@
       <video id="video" autoplay muted></video>
       <canvas id="canvas"></canvas>
     </div>
+    <div class="controls-panel">
+      <button id="toggle-camera" class="control-btn play-btn" onclick="toggleCamera()">
+        <span class="control-icon">⏸</span> Pause Detection
+      </button>
+      <button id="toggle-audio" class="control-btn audio-btn" onclick="toggleAudio()">
+        <span class="control-icon">🔊</span> Voice Alerts: ON
+      </button>
+    </div>
     <p class="small-text"><small>Powered by TensorFlow.js COCO-SSD model with speech output</small></p>
   </main>
 
