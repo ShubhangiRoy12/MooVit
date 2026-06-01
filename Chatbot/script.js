@@ -121,9 +121,12 @@ document.addEventListener('DOMContentLoaded', () => {
             messageBubble.classList.add('bot-message', 'rounded-bl-md');
         }
 
-        // Format message with better typography
+        // Format message safely — avoid innerHTML to prevent XSS
         const messageText = document.createElement('p');
-        messageText.innerHTML = message.replace(/\n/g, '<br>');
+        message.split('\n').forEach((line, i) => {
+            if (i > 0) messageText.appendChild(document.createElement('br'));
+            messageText.appendChild(document.createTextNode(line));
+        });
         messageBubble.appendChild(messageText);
 
         messageDiv.appendChild(messageBubble);
