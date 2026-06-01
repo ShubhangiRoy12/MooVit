@@ -252,15 +252,121 @@
             .main-content { margin-left: 80px; }
         }
 
+        /* Mobile Responsive Header, Overlay and Sidebar Drawer Styles */
+        .mobile-header {
+            display: none;
+            background: var(--primary-blue);
+            color: white;
+            padding: 1rem 1.5rem;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+            box-shadow: var(--shadow-light);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-toggle-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.35rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle-btn:hover {
+            color: var(--accent-orange);
+        }
+
+        .mobile-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .mobile-logo i {
+            color: var(--accent-orange);
+            font-size: 1.35rem;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 999;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
         @media (max-width: 768px) {
-            body { flex-direction: column; }
-            .sidebar { width: 100%; height: auto; position: static; }
-            .sidebar-nav { display: flex; overflow-x: auto; padding: 1rem; }
-            .main-content { margin-left: 0; padding: 1rem; }
+            body {
+                flex-direction: column;
+            }
+            .mobile-header {
+                display: flex;
+            }
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: -280px;
+                width: 280px;
+                height: 100vh;
+                transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 1000;
+                box-shadow: var(--shadow-large);
+            }
+            .sidebar.active {
+                left: 0;
+            }
+            .sidebar-overlay {
+                display: block;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem;
+                padding-top: 1rem;
+            }
+            .top-bar {
+                display: none;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
         }
     </style>
 </head>
 <body id="admin-body" style="display:none;">
+    <!-- Mobile Drawer Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <button class="menu-toggle-btn" onclick="toggleSidebar()" aria-label="Toggle Navigation Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="mobile-logo">
+            <i class="fas fa-truck-moving"></i>
+            <span>MooVit Admin</span>
+        </div>
+        <div class="avatar" style="width: 32px; height: 32px; font-size: 0.85rem;">AD</div>
+    </header>
+
     <aside class="sidebar">
         <div class="sidebar-header">
             <i class="fas fa-truck-moving"></i>
@@ -393,6 +499,7 @@
             if (!session) {
                 window.location.href = 'admin.html';
             } else {
+                // Ensure display matches the flex layout on desktop/mobile
                 document.getElementById('admin-body').style.display = 'flex';
             }
         }
@@ -400,6 +507,18 @@
         function logout() {
             localStorage.removeItem('admin_session');
             window.location.href = 'admin.html';
+        }
+
+        // Mobile Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar && overlay) {
+                const isActive = sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+                // Prevent background scrolling when drawer is open
+                document.body.style.overflow = isActive ? 'hidden' : '';
+            }
         }
 
         // Run session check on load
