@@ -1,0 +1,72 @@
+name: PR Quality and Automation
+
+on:
+  pull_request:
+    types: [opened, edited, synchronized]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  pr-check:
+    name: Verify PR Template & Auto Label
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check for Linked Issue and Checklist Completion
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.pull_request.body;
+            if (!body) {
+              core.setFailed("PR description cannot be empty. Please fill in the PR template.");
+              return;
+            }
+            
+            // Check for issue reference (e.g. Closes #123)
+            const hasIssue = /closes\s+#\d+|fixes\s+#\d+|resolves\s+#\d+/i.test(body);
+            if (!hasIssue) {
+              core.warning("We recommend linking an issue in the description using 'Closes #XXX' syntax.");
+            }
+            
+            // Check if checklists are checked
+            const hasOpenCheckboxes = body.includes("[ ]");
+            if (hasOpenCheckboxes) {
+              core.warning("Some items in the checklist are still unchecked. Please review.");
+            }
+
+      - name: Auto Labeler based on Paths
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: files } = await github.rest.pulls.listFiles({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number
+            });
+            
+            const labels = new Set();
+            for (const file of files) {
+              if (file.filename.startsWith('.github/workflows/')) {
+                labels.add('devops');
+              } else if (file.filename.endsWith('.html') || file.filename.endsWith('.css') || file.filename.endsWith('.js')) {
+                labels.add('frontend');
+              } else if (file.filename.startsWith('backend/')) {
+                labels.add('backend');
+              } else if (file.filename.endsWith('.md')) {
+                labels.add('documentation');
+              }
+            }
+            
+            if (labels.size > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                labels: Array.from(labels)
+              });
+              console.log(`Added labels: ${Array.from(labels).join(', ')}`);
+            }
