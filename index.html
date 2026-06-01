@@ -631,19 +631,36 @@
     }
 
     // Admin Validation
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
     const adminForm = document.getElementById('admin-form-popup');
     if (adminForm) {
-      adminForm.addEventListener('submit', function (e) {
+      adminForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const adminId = document.getElementById('admin-id').value.trim();
         const password = document.getElementById('admin-password').value;
         const errorMsg = document.getElementById('admin-error-msg');
 
-        if (adminId === 'admin' && password === 'transport2024') {
+        const ADMIN_ID_HASH = '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918';
+        const ADMIN_PW_HASH = '8e658e476149419b16e159a22f38c356b4618e7d23d917387cc838612f0e0b3c';
+
+        const userIdHash = await sha256(adminId);
+        const passwordHash = await sha256(password);
+
+        if (userIdHash === ADMIN_ID_HASH && passwordHash === ADMIN_PW_HASH) {
+          localStorage.setItem('admin_session', 'active_' + Date.now());
           const submitBtn = this.querySelector('.admin-submit-btn');
           submitBtn.textContent = 'Accessing...';
           submitBtn.disabled = true;
-          setTimeout(() => { alert('Access Granted'); closeAllModals(); }, 1000);
+          setTimeout(() => { 
+            alert('Login successful! Redirecting to admin dashboard...'); 
+            window.location.href = 'admin-dashboard.html'; 
+          }, 1000);
         } else {
           errorMsg.textContent = 'Invalid Admin credentials.';
         }
