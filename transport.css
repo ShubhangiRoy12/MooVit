@@ -349,7 +349,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: center;f
+      align-items: center;
       justify-content: center;
       gap: 2rem;
       transition: height 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
