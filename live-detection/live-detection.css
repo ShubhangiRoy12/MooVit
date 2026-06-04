@@ -97,6 +97,13 @@ main {
     margin-top: 1rem;
 }
 
+.detection-status {
+    min-height: 1.5rem;
+    margin: 0.25rem 0 0;
+    color: #7a4b00;
+    font-weight: 600;
+}
+
 footer {
     background-color: var(--footer-bg);
     color: #f8f9fa;
