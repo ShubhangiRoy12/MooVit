@@ -1,9 +1,12 @@
 const video = document.getElementById('video');
 const canvas = document.getElementById('canvas');
+const detectionStatus = document.getElementById('detectionStatus');
 const ctx = canvas.getContext('2d');
 const wrapper = document.getElementById('wrapper');
 let lastSpoken = {};
 const speakDelay = 4000; // Delay between speaking the same label (ms)
+const lowLightSpeakDelay = 8000;
+const lowLightThreshold = 35;
 
 // Cache the model so retries don't re-download it.
 let cachedModel = null;
@@ -13,6 +16,45 @@ let isStarting = false;
 
 // Track the active stream so we can stop it on retry.
 let activeStream = null;
+const sampleCanvas = document.createElement('canvas');
+const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+let lastLowLightSpoken = 0;
+
+function getFrameBrightness() {
+    if (!video.videoWidth || !video.videoHeight) return 255;
+
+    sampleCanvas.width = 32;
+    sampleCanvas.height = 18;
+    sampleCtx.drawImage(video, 0, 0, sampleCanvas.width, sampleCanvas.height);
+    const { data } = sampleCtx.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height);
+    let total = 0;
+
+    for (let i = 0; i < data.length; i += 4) {
+        total += (0.2126 * data[i]) + (0.7152 * data[i + 1]) + (0.0722 * data[i + 2]);
+    }
+
+    return total / (data.length / 4);
+}
+
+function showLowLightFallback() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '16px Poppins';
+    ctx.fillText('Low light detected. Move to a brighter area for detection.', 16, 32);
+    detectionStatus.textContent = 'Low light detected. Detection paused until the frame is brighter.';
+
+    const now = Date.now();
+    if (now - lastLowLightSpoken > lowLightSpeakDelay) {
+        speak('low light detected, please move to a brighter area');
+        lastLowLightSpoken = now;
+    }
+}
+
+function clearDetectionStatus() {
+    detectionStatus.textContent = '';
+}
 
 function showError(type) {
     // Remove any existing error message.
@@ -161,15 +203,27 @@ async function start() {
     };
 
     async function detectFrame() {
-        // Detect objects in the current video frame.
-        const predictions = await model.detect(video);
+        if (getFrameBrightness() < lowLightThreshold) {
+            showLowLightFallback();
+            requestAnimationFrame(detectFrame);
+            return;
+        }
 
-        // Clear the canvas and draw new bounding boxes.
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        drawBoxes(predictions);
+        try {
+            // Detect objects in the current video frame.
+            const predictions = await model.detect(video);
 
-        // Speak the labels of the detected objects.
-        speakLabels(predictions);
+            // Clear the canvas and draw new bounding boxes.
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            clearDetectionStatus();
+            drawBoxes(predictions);
+
+            // Speak the labels of the detected objects.
+            speakLabels(predictions);
+        } catch (error) {
+            console.warn('Detection skipped for this frame:', error);
+            detectionStatus.textContent = 'Detection skipped for this frame. Retrying automatically.';
+        }
 
         // Request the next animation frame for a continuous loop.
         requestAnimationFrame(detectFrame);
