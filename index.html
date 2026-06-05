@@ -51,7 +51,7 @@
       <nav class="desktop-nav">
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link active">Home</a></li>
-          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
           <li><a href="#" class="nav-link">Tracking</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
@@ -76,7 +76,7 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html">Home</a><a href="services.html">Services</a><a href="#">Tracking</a><a
+      <a href="index.html">Home</a><a href="#services">Services</a><a href="#">Tracking</a><a
         href="contact.html">Contact</a>
       <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
         <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
@@ -105,7 +105,7 @@
     </div>
   </main>
 
-  <section class="services-section loading">
+  <section class="services-section loading" id="services">
     <h2 class="services-title">Our Premium Services</h2>
     <div class="grid-container">
       <div class="card" onclick="handleServiceClick()">
@@ -155,6 +155,9 @@
             shipments.</p>
         </div>
       </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+      <a href="services.html" class="btn-hero">View All Services →</a>
     </div>
   </section>
 
@@ -373,7 +376,7 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="feedback.html">Feedback</a></li>
         </ul>
