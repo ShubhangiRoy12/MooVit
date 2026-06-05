@@ -649,6 +649,339 @@
         font-size: 3rem;
       }
     }
+
+    /* Job Board Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 1.5rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .filter-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .filter-select {
+      padding: 10px 24px 10px 16px;
+      border-radius: 8px;
+      background: rgba(10, 22, 40, 0.7);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      outline: none;
+      font-family: inherit;
+      font-weight: 500;
+      min-width: 180px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.1);
+    }
+
+    /* Job Card Grid */
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .job-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .job-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      border-color: rgba(255, 215, 0, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .job-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .job-badges {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .job-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-dept {
+      background: rgba(37, 99, 235, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(37, 99, 235, 0.4);
+    }
+
+    .badge-loc {
+      background: rgba(255, 215, 0, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .job-card h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 0.75rem;
+    }
+
+    .job-meta {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      display: flex;
+      gap: 1rem;
+    }
+
+    .job-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .job-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    .job-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1.25rem;
+    }
+
+    .job-salary {
+      font-weight: 700;
+      color: white;
+    }
+
+    .job-salary span {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .btn-apply {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--bg-dark-1);
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+    }
+
+    .btn-apply:hover {
+      background: white;
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background: linear-gradient(135deg, rgba(26, 54, 93, 0.95) 0%, rgba(10, 22, 40, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      max-width: 550px;
+      width: 100%;
+      padding: 2.5rem;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+      transform: translateY(40px) scale(0.95);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.active .modal-container {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--accent);
+    }
+
+    .modal-header {
+      margin-bottom: 2rem;
+    }
+
+    .modal-header h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-header p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .form-group-custom {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      text-align: left;
+    }
+
+    .form-group-custom label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .form-input-custom {
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+
+    .form-input-custom:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .form-textarea-custom {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .error-msg-custom {
+      font-size: 0.8rem;
+      color: #f87171;
+      font-weight: 500;
+      display: none;
+      margin-top: 0.25rem;
+    }
+
+    .error-msg-custom.show {
+      display: block;
+    }
+
+    /* Modal Success State */
+    .success-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .success-icon-animated {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.15);
+      border: 2px solid #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      color: #22c55e;
+      margin-bottom: 1.5rem;
+      animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    .no-jobs-found {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      color: var(--text-soft);
+      font-size: 1.1rem;
+    }
   </style>
 </head>
 <body>
@@ -672,12 +1005,113 @@
   </section>
 
   <div class="container">
-    <!-- Not Currently Hiring Banner -->
-    <div class="status-banner">
-      <span class="icon">💼</span>
-      <h2>We're Not Currently Hiring</h2>
-      <p>Thank you for your interest in joining MoveIt! While we don't have any open positions at the moment, we're always looking to connect with talented individuals. Sign up below to be notified when new opportunities become available.</p>
-    </div>
+    <!-- Current Openings & Job Filters -->
+    <section class="section visible" id="job-board">
+      <h2 class="section-title">Current Openings</h2>
+      <p class="section-subtitle">Be part of the team reshaping global logistics solutions</p>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="deptSelect">Department</label>
+          <select id="deptSelect" class="filter-select" onchange="filterJobs()">
+            <option value="all">All Departments</option>
+            <option value="engineering">Engineering</option>
+            <option value="operations">Operations</option>
+            <option value="support">Support</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="locSelect">Location</label>
+          <select id="locSelect" class="filter-select" onchange="filterJobs()">
+            <option value="all">All Locations</option>
+            <option value="remote">Remote</option>
+            <option value="on-site">On-site</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid">
+        <!-- Job 1 -->
+        <div class="job-card" data-dept="engineering" data-loc="on-site">
+          <div class="job-header">
+            <div class="job-badges">
+              <span class="job-badge badge-dept">Engineering</span>
+              <span class="job-badge badge-loc">On-site</span>
+            </div>
+            <h3>Senior Frontend Engineer</h3>
+            <div class="job-meta">
+              <span>📍 VIT Bhopal, MP</span>
+              <span>💼 Full-time</span>
+            </div>
+          </div>
+          <p class="job-desc">Work on our AI-powered voice alert system and beautiful mapping interface to make roads safer for everyone.</p>
+          <div class="job-actions">
+            <div class="job-salary">₹12-18L <span>/ year</span></div>
+            <button class="btn-apply" onclick="openApplyModal('Senior Frontend Engineer')">Apply Now</button>
+          </div>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="job-card" data-dept="operations" data-loc="on-site">
+          <div class="job-header">
+            <div class="job-badges">
+              <span class="job-badge badge-dept">Operations</span>
+              <span class="job-badge badge-loc">On-site</span>
+            </div>
+            <h3>Fleet Routing Lead</h3>
+            <div class="job-meta">
+              <span>📍 Indore, India</span>
+              <span>💼 Full-time</span>
+            </div>
+          </div>
+          <p class="job-desc">Oversee optimized route dispatching, coordinate driver logistics, and analyze route hazard datasets.</p>
+          <div class="job-actions">
+            <div class="job-salary">₹8-12L <span>/ year</span></div>
+            <button class="btn-apply" onclick="openApplyModal('Fleet Routing Lead')">Apply Now</button>
+          </div>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="job-card" data-dept="support" data-loc="on-site">
+          <div class="job-header">
+            <div class="job-badges">
+              <span class="job-badge badge-dept">Support</span>
+              <span class="job-badge badge-loc">On-site</span>
+            </div>
+            <h3>Customer Success Associate</h3>
+            <div class="job-meta">
+              <span>📍 Bhopal, India</span>
+              <span>💼 Full-time</span>
+            </div>
+          </div>
+          <p class="job-desc">Provide top-tier logistics tracking support and walk clients through dashboard setups.</p>
+          <div class="job-actions">
+            <div class="job-salary">₹4-6L <span>/ year</span></div>
+            <button class="btn-apply" onclick="openApplyModal('Customer Success Associate')">Apply Now</button>
+          </div>
+        </div>
+
+        <!-- Job 4 -->
+        <div class="job-card" data-dept="engineering" data-loc="remote">
+          <div class="job-header">
+            <div class="job-badges">
+              <span class="job-badge badge-dept">Engineering</span>
+              <span class="job-badge badge-loc">Remote</span>
+            </div>
+            <h3>AI/ML Computer Vision Intern</h3>
+            <div class="job-meta">
+              <span>📍 Remote (India)</span>
+              <span>💼 Internship</span>
+            </div>
+          </div>
+          <p class="job-desc">Help implement TensorFlow-based COCO-SSD algorithms and YOLO model tunings for live hazard alerts.</p>
+          <div class="job-actions">
+            <div class="job-salary">₹30K <span>/ month</span></div>
+            <button class="btn-apply" onclick="openApplyModal('AI/ML Computer Vision Intern')">Apply Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Why Join MoveIt Section -->
     <section class="section">
@@ -864,6 +1298,137 @@
       }
     });
 
+    // Dynamic Job Board Filtering
+    function filterJobs() {
+      const deptValue = document.getElementById('deptSelect').value;
+      const locValue = document.getElementById('locSelect').value;
+      const cards = document.querySelectorAll('.job-card');
+      const grid = document.getElementById('jobsGrid');
+      
+      // Remove any existing no-jobs block
+      const oldNoJobs = document.getElementById('noJobsBlock');
+      if (oldNoJobs) oldNoJobs.remove();
+      
+      let visibleCount = 0;
+      
+      cards.forEach(card => {
+        const cardDept = card.getAttribute('data-dept');
+        const cardLoc = card.getAttribute('data-loc');
+        
+        const deptMatch = (deptValue === 'all' || cardDept === deptValue);
+        const locMatch = (locValue === 'all' || cardLoc === locValue);
+        
+        if (deptMatch && locMatch) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      
+      if (visibleCount === 0) {
+        const noJobs = document.createElement('div');
+        noJobs.id = 'noJobsBlock';
+        noJobs.className = 'no-jobs-found';
+        noJobs.innerHTML = '🔍 No matching job positions found at this time. Try adjusting your filters!';
+        grid.appendChild(noJobs);
+      }
+    }
+
+    // Modal Control Logic
+    function openApplyModal(jobTitle) {
+      const overlay = document.getElementById('applyModalOverlay');
+      const formState = document.getElementById('modalFormState');
+      const successState = document.getElementById('modalSuccessState');
+      const jobTitleField = document.getElementById('modalJobTitle');
+      
+      if (overlay && jobTitleField) {
+        jobTitleField.textContent = jobTitle;
+        formState.style.display = 'block';
+        successState.style.display = 'none';
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeApplyModal() {
+      const overlay = document.getElementById('applyModalOverlay');
+      if (overlay) {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+        
+        // Reset form validations & fields
+        document.getElementById('applyJobForm').reset();
+        document.querySelectorAll('.error-msg-custom').forEach(el => el.classList.remove('show'));
+      }
+    }
+
+    function handleOutsideClick(event) {
+      if (event.target.id === 'applyModalOverlay') {
+        closeApplyModal();
+      }
+    }
+
+    // Form Client-Side Validation
+    document.getElementById('applyJobForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('applyName').value.trim();
+      const email = document.getElementById('applyEmail').value.trim();
+      const resume = document.getElementById('applyResume').value.trim();
+      const cover = document.getElementById('applyCover').value.trim();
+      
+      const errName = document.getElementById('errName');
+      const errEmail = document.getElementById('errEmail');
+      const errResume = document.getElementById('errResume');
+      const errCover = document.getElementById('errCover');
+      
+      let isValid = true;
+      
+      // Validate Name
+      if (name.length < 3) {
+        errName.classList.add('show');
+        isValid = false;
+      } else {
+        errName.classList.remove('show');
+      }
+      
+      // Validate Email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        errEmail.classList.add('show');
+        isValid = false;
+      } else {
+        errEmail.classList.remove('show');
+      }
+      
+      // Validate Resume URL
+      const urlRegex = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/;
+      if (!urlRegex.test(resume)) {
+        errResume.classList.add('show');
+        isValid = false;
+      } else {
+        errResume.classList.remove('show');
+      }
+      
+      // Validate Cover Letter
+      if (cover.length < 20) {
+        errCover.classList.add('show');
+        isValid = false;
+      } else {
+        errCover.classList.remove('show');
+      }
+      
+      if (isValid) {
+        const jobTitle = document.getElementById('modalJobTitle').textContent;
+        document.getElementById('successJobTitle').textContent = jobTitle;
+        
+        // Transition form -> success state
+        document.getElementById('modalFormState').style.display = 'none';
+        document.getElementById('modalSuccessState').style.display = 'flex';
+      }
+    });
+
     // Initialize particles on load
     window.addEventListener('load', () => {
       createParticles();
@@ -883,5 +1448,59 @@
       });
     });
   </script>
+
+  <!-- Glassmorphic Application Form Modal -->
+  <div class="modal-overlay" id="applyModalOverlay" onclick="handleOutsideClick(event)">
+    <div class="modal-container">
+      <button class="modal-close" onclick="closeApplyModal()">&times;</button>
+      
+      <!-- Form state -->
+      <div id="modalFormState">
+        <div class="modal-header">
+          <h2>Apply for Position</h2>
+          <p>Applying for: <strong id="modalJobTitle" style="color:var(--accent);">Position</strong></p>
+        </div>
+        <form id="applyJobForm" novalidate>
+          <div class="form-group-custom">
+            <label for="applyName">Full Name</label>
+            <input type="text" id="applyName" class="form-input-custom" placeholder="John Doe" required>
+            <span class="error-msg-custom" id="errName">Please enter your full name (at least 3 characters).</span>
+          </div>
+          <div class="form-group-custom">
+            <label for="applyEmail">Email Address</label>
+            <input type="email" id="applyEmail" class="form-input-custom" placeholder="john@example.com" required>
+            <span class="error-msg-custom" id="errEmail">Please enter a valid email address.</span>
+          </div>
+          <div class="form-group-custom">
+            <label for="applyResume">Resume Link</label>
+            <input type="url" id="applyResume" class="form-input-custom" placeholder="https://drive.google.com/..." required>
+            <span class="error-msg-custom" id="errResume">Please enter a valid URL link to your resume (Google Drive, Dropbox, etc.).</span>
+          </div>
+          <div class="form-group-custom">
+            <label for="applyCover">Cover Letter</label>
+            <textarea id="applyCover" class="form-input-custom form-textarea-custom" placeholder="Tell us why you are a great fit..." required></textarea>
+            <span class="error-msg-custom" id="errCover">Please provide a brief cover letter (at least 20 characters).</span>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            Submit Application
+          </button>
+        </form>
+      </div>
+
+      <!-- Success state -->
+      <div class="success-container" id="modalSuccessState">
+        <div class="success-icon-animated">✓</div>
+        <h2>Application Submitted!</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem; line-height: 1.6;">
+          Thank you for applying for the <strong id="successJobTitle" style="color: var(--accent);">job</strong> role. 
+          Our hiring team will review your application and resume and get in touch with you shortly via email.
+        </p>
+        <button class="btn btn-primary" onclick="closeApplyModal()" style="margin-top: 2rem; width: 120px;">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
