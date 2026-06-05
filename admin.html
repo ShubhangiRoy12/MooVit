@@ -352,7 +352,7 @@
         <input type="password" name="admin-password" placeholder="Enter secure password" required>
       </div>
 
-      <button type="submit">Access Dashboard</button>
+      <button id="admin-login-btn" type="submit">Access Dashboard</button>
 
       <div class="security-note">
         <span class="security-icon">🔒</span>
@@ -408,8 +408,10 @@
         if (loginAttempts >= maxAttempts) {
           alert('Maximum login attempts exceeded. Access temporarily blocked.');
           document.getElementById('admin-login-form').style.pointerEvents = 'none';
-          document.querySelector('button').textContent = 'Access Blocked';
-          document.querySelector('button').style.background = '#95a5a6';
+          const loginBtn = document.getElementById('admin-login-btn');
+
+          loginBtn.textContent = 'Access Blocked';
+          loginBtn.style.background = '#95a5a6';
           return;
         }
 
@@ -430,8 +432,10 @@
       if (e.ctrlKey && e.altKey && e.key === 'r') {
         loginAttempts = 0;
         document.getElementById('admin-login-form').style.pointerEvents = 'auto';
-        document.querySelector('button').textContent = 'Access Dashboard';
-        document.querySelector('button').style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+        const loginBtn = document.getElementById('admin-login-btn');
+
+        loginBtn.textContent = 'Access Dashboard';
+        loginBtn.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
         console.log('Admin attempts reset');
       }
     });
