@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MooVit Vet Consultation – Connect farmers with certified veterinary experts for online consultations, video calls, and prescription management." />
+  <link rel="icon" href="../favicon.png" />
+  <title>Vet Consultation – MooVit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vet-consultation.css" />
+</head>
+
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="vc-header" role="banner">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      </svg>
+      MooVit Vet Consultation
+    </div>
+    <a href="../services.html" class="back-btn" aria-label="Back to Services">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to Services
+    </a>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="vc-hero" aria-label="Vet Consultation overview">
+    <h1>🐄 Expert Vet Consultations</h1>
+    <p>Connect directly with certified veterinary professionals — schedule appointments, conduct video consultations, and manage prescriptions all in one place.</p>
+    <div class="hero-stats" role="list">
+      <div class="hero-stat" role="listitem">
+        <span class="number" id="statExperts">6</span>
+        <span class="label">Active Experts</span>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <span class="number" id="statConsultations">1</span>
+        <span class="label">Completed</span>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <span class="number" id="statScheduled">2</span>
+        <span class="label">Scheduled</span>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <span class="number" id="statPrescriptions">2</span>
+        <span class="label">Prescriptions</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MAIN ── -->
+  <main class="vc-main" id="main-content" role="main">
+
+    <!-- TABS NAV -->
+    <nav class="vc-tabs" role="tablist" aria-label="Consultation sections">
+      <button class="tab-btn active" role="tab" aria-selected="true"  aria-controls="tab-experts"       data-tab="tab-experts">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Expert Database
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-consultations"  data-tab="tab-consultations">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        My Consultations
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-schedule"       data-tab="tab-schedule">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Schedule Appointment
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-video"          data-tab="tab-video">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        Video Consultation
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-prescriptions"  data-tab="tab-prescriptions">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Prescriptions
+      </button>
+    </nav>
+
+    <!-- ══════════════════════════════════════════
+         TAB 1 – EXPERT DATABASE
+    ══════════════════════════════════════════ -->
+    <section id="tab-experts" class="tab-panel active" role="tabpanel" aria-labelledby="tab-experts-btn">
+      <h2 class="section-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--vet-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Certified Veterinary Experts
+      </h2>
+
+      <!-- Search & Filter -->
+      <div class="search-filter-bar">
+        <div class="search-wrapper">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="vetSearch" class="search-input" placeholder="Search by name or specialization…" aria-label="Search veterinarians" />
+        </div>
+        <select id="vetFilter" class="filter-select" aria-label="Filter by availability">
+          <option value="">All Availability</option>
+          <option value="available">Available Now</option>
+          <option value="busy">In Consultation</option>
+          <option value="offline">Offline</option>
+        </select>
+      </div>
+
+      <div class="vets-grid" id="vetsGrid" aria-live="polite" aria-label="Veterinarian cards"></div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         TAB 2 – MY CONSULTATIONS
+    ══════════════════════════════════════════ -->
+    <section id="tab-consultations" class="tab-panel" role="tabpanel" aria-labelledby="tab-consultations-btn">
+      <h2 class="section-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--vet-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        My Consultations
+      </h2>
+
+      <div class="table-card">
+        <div class="table-header">
+          <span style="font-weight:700;font-size:.95rem;">All Records</span>
+          <button class="btn-secondary" onclick="renderConsultations()" style="padding:.45rem 1rem;font-size:.85rem;">
+            🔄 Refresh
+          </button>
+        </div>
+        <div class="table-wrapper">
+          <table aria-label="Consultations list">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Vet Name</th>
+                <th>Animal</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="consultationsTbody" aria-live="polite"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         TAB 3 – SCHEDULE APPOINTMENT
+    ══════════════════════════════════════════ -->
+    <section id="tab-schedule" class="tab-panel" role="tabpanel" aria-labelledby="tab-schedule-btn">
+      <h2 class="section-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--vet-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Schedule an Appointment
+      </h2>
+
+      <div class="form-card">
+        <form id="directBookForm" novalidate>
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="dbVetSelect">Select Veterinarian <span aria-hidden="true">*</span></label>
+              <select id="dbVetSelect" class="form-control" required aria-required="true">
+                <option value="" disabled selected>Choose a vet…</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dbFarmerName">Your Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="dbFarmerName" class="form-control" placeholder="e.g. Ramesh Kumar" required aria-required="true" />
+            </div>
+
+            <div class="form-group">
+              <label for="dbAnimal">Animal & Breed <span aria-hidden="true">*</span></label>
+              <input type="text" id="dbAnimal" class="form-control" placeholder="e.g. Cow – HF Breed" required aria-required="true" />
+            </div>
+
+            <div class="form-group">
+              <label for="dbDate">Preferred Date <span aria-hidden="true">*</span></label>
+              <input type="date" id="dbDate" class="form-control" required aria-required="true" />
+            </div>
+
+            <div class="form-group">
+              <label for="dbTime">Preferred Time <span aria-hidden="true">*</span></label>
+              <input type="time" id="dbTime" class="form-control" required aria-required="true" />
+            </div>
+
+            <div class="form-group">
+              <label for="dbType">Consultation Type <span aria-hidden="true">*</span></label>
+              <select id="dbType" class="form-control" required aria-required="true">
+                <option value="Video">📹 Video Call</option>
+                <option value="Chat">💬 Chat / Text</option>
+                <option value="Phone">📞 Phone Call</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.5rem">
+            <label for="dbNotes">Describe the Issue</label>
+            <textarea id="dbNotes" class="form-control" placeholder="Describe symptoms, duration, previous treatments, etc."></textarea>
+          </div>
+
+          <div style="display:flex;gap:1rem;flex-wrap:wrap">
+            <button type="submit" class="btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Confirm Appointment
+            </button>
+            <button type="reset" class="btn-secondary">Clear Form</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tips -->
+      <div class="form-card" style="border-left:4px solid var(--vet-teal)">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:.75rem;color:var(--vet-teal)">💡 Tips for a Better Consultation</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.55rem;font-size:.9rem;color:var(--muted)">
+          <li>🔍 Note exact symptoms, onset date, and affected animals</li>
+          <li>📷 Take clear photos or short videos of the animal before the session</li>
+          <li>📋 Keep vaccination records and previous treatment history ready</li>
+          <li>🌐 Ensure a stable internet connection for video consultations</li>
+          <li>⏰ Join 2–3 minutes early to test audio and video</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         TAB 4 – VIDEO CONSULTATION
+    ══════════════════════════════════════════ -->
+    <section id="tab-video" class="tab-panel" role="tabpanel" aria-labelledby="tab-video-btn">
+      <h2 class="section-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--vet-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        Video Consultation Room
+      </h2>
+
+      <div class="video-grid">
+        <!-- Main Video -->
+        <div class="video-main-card">
+          <div class="video-screen" aria-label="Video feed area" role="region">
+            <div class="video-status-badge">
+              <span class="dot" style="background:#fff"></span>
+              LIVE SESSION
+            </div>
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            <p style="font-size:.95rem;text-align:center;padding:0 2rem">Join a scheduled consultation to start the video session.<br/>Your camera and microphone will activate on connection.</p>
+          </div>
+          <div class="video-controls" role="toolbar" aria-label="Video controls">
+            <button class="ctrl-btn mic" id="btnMic" title="Mute Mic" aria-label="Toggle microphone">🎤</button>
+            <button class="ctrl-btn cam" id="btnCam" title="Turn off Camera" aria-label="Toggle camera">📷</button>
+            <button class="ctrl-btn end" id="btnEnd" title="End Call" aria-label="End consultation call">📵</button>
+            <button class="ctrl-btn chat" id="btnChat" title="Open Chat" aria-label="Open session chat">💬</button>
+          </div>
+        </div>
+
+        <!-- Info Sidebar -->
+        <div>
+          <div class="video-info-card">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--vet-green)">📋 Current Session</h3>
+            <div style="font-size:.9rem;display:flex;flex-direction:column;gap:.6rem;color:var(--muted)">
+              <div><strong style="color:var(--text)">Vet:</strong> <span id="videoVetName">—</span></div>
+              <div><strong style="color:var(--text)">Animal:</strong> <span id="videoAnimal">—</span></div>
+              <div><strong style="color:var(--text)">Date / Time:</strong> <span id="videoDate">—</span></div>
+              <div><strong style="color:var(--text)">Consult ID:</strong> <span id="videoConsultId">—</span></div>
+            </div>
+            <hr style="margin:1rem 0;border:none;border-top:1px solid var(--border)" />
+            <p style="font-size:.82rem;color:var(--muted)">
+              🔒 Your session is encrypted end-to-end. All records are stored securely.
+            </p>
+          </div>
+
+          <div class="upcoming-slot" style="margin-top:1.5rem">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--text)">📅 Upcoming Sessions</h3>
+            <div id="upcomingList" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         TAB 5 – PRESCRIPTIONS
+    ══════════════════════════════════════════ -->
+    <section id="tab-prescriptions" class="tab-panel" role="tabpanel" aria-labelledby="tab-prescriptions-btn">
+      <h2 class="section-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--vet-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Prescription Records
+      </h2>
+      <div class="rx-grid" id="rxGrid" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- ── BOOKING MODAL ── -->
+  <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeBookingModal()" aria-label="Close booking modal">✕</button>
+      <h2 class="modal-title" id="modalTitle">📅 Book Consultation</h2>
+
+      <div style="background:#f0fdf4;border-radius:10px;padding:1rem;margin-bottom:1.25rem;border:1px solid var(--border)">
+        <div style="font-weight:700;font-size:1rem" id="modalVetName"></div>
+        <div style="font-size:.85rem;color:var(--vet-green);font-weight:600;margin:.2rem 0" id="modalVetSpec"></div>
+        <div style="font-size:.85rem;color:var(--muted)">Consultation Fee: <strong id="modalVetFee" style="color:var(--text)"></strong></div>
+      </div>
+
+      <form id="bookingForm" novalidate>
+        <input type="hidden" id="bookVetId" />
+
+        <div class="form-group" style="margin-bottom:1rem">
+          <label for="bookFarmerName">Your Name *</label>
+          <input type="text" id="bookFarmerName" class="form-control" placeholder="Full name" required aria-required="true" />
+        </div>
+
+        <div class="form-group" style="margin-bottom:1rem">
+          <label for="bookAnimal">Animal & Breed *</label>
+          <input type="text" id="bookAnimal" class="form-control" placeholder="e.g. Goat – Boer" required aria-required="true" />
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+          <div class="form-group">
+            <label for="bookDate">Date *</label>
+            <input type="date" id="bookDate" class="form-control" required aria-required="true" />
+          </div>
+          <div class="form-group">
+            <label for="bookTime">Time *</label>
+            <input type="time" id="bookTime" class="form-control" required aria-required="true" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:1rem">
+          <label for="bookType">Consultation Type *</label>
+          <select id="bookType" class="form-control" required aria-required="true">
+            <option value="Video">📹 Video Call</option>
+            <option value="Chat">💬 Chat / Text</option>
+            <option value="Phone">📞 Phone Call</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:1.5rem">
+          <label for="bookNotes">Describe the Issue</label>
+          <textarea id="bookNotes" class="form-control" placeholder="Symptoms, duration, any previous treatments…"></textarea>
+        </div>
+
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+          <button type="submit" class="btn-primary" style="flex:1">✅ Confirm Booking</button>
+          <button type="button" class="btn-secondary" onclick="closeBookingModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── TOAST CONTAINER ── -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ── FOOTER ── -->
+  <footer style="background:#0f172a;color:rgba(255,255,255,.7);text-align:center;padding:1.5rem;margin-top:3rem;font-size:.88rem" role="contentinfo">
+    <p>🐄 MooVit Vet Consultation &nbsp;|&nbsp; Connecting Farmers with Expert Vets &nbsp;|&nbsp;
+      <a href="../services.html" style="color:var(--vet-green);text-decoration:none;font-weight:600">← Back to Services</a>
+    </p>
+  </footer>
+
+  <script src="vet-consultation.js"></script>
+</body>
+</html>
