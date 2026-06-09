@@ -158,6 +158,25 @@
           opacity: 1;
         }
       }
+
+      @media (max-width: 768px) {
+  .legal-links {
+    margin-top: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-left: 0;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .legal-links {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
     </style>
   </head>
   <body>
