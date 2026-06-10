@@ -3,7 +3,20 @@ const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const wrapper = document.getElementById('wrapper');
 let lastSpoken = {};
-const speakDelay = 4000; // Delay between speaking the same label (ms)
+let lastDetected = {};
+let cooldownPeriod = 10000; // Configurable cooldown period (ms), default 10s
+const disappearThreshold = 2000; // Threshold to consider an object has left the frame (ms), default 2s
+
+// Set up cooldown slider listener
+const cooldownSlider = document.getElementById('cooldown-slider');
+const cooldownValue = document.getElementById('cooldown-value');
+if (cooldownSlider && cooldownValue) {
+    cooldownSlider.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value);
+        cooldownValue.textContent = val;
+        cooldownPeriod = val * 1000;
+    });
+}
 
 // Cache the model so retries don't re-download it.
 let cachedModel = null;
@@ -96,6 +109,10 @@ async function start() {
     // Block concurrent calls.
     if (isStarting) return;
     isStarting = true;
+
+    // Reset tracking state on session start
+    lastSpoken = {};
+    lastDetected = {};
 
     // Release any previous camera stream before requesting a new one.
     stopActiveStream();
@@ -197,11 +214,27 @@ async function start() {
 
     function speakLabels(predictions) {
         const now = Date.now();
-        predictions.forEach(pred => {
-            const label = pred.class;
-            const lastTime = lastSpoken[label] || 0;
-            // Check if enough time has passed since the last alert for this object.
-            if (now - lastTime > speakDelay) {
+        const currentLabels = new Set(predictions.map(pred => pred.class));
+
+        // Update detection time for current frame's objects
+        currentLabels.forEach(label => {
+            lastDetected[label] = now;
+        });
+
+        // Decay phase: check which tracked objects have disappeared
+        Object.keys(lastDetected).forEach(label => {
+            if (!currentLabels.has(label)) {
+                if (now - lastDetected[label] > disappearThreshold) {
+                    delete lastDetected[label];
+                    delete lastSpoken[label];
+                }
+            }
+        });
+
+        // Announcement phase: announce immediately if new or after cooldownPeriod
+        currentLabels.forEach(label => {
+            const lastTime = lastSpoken[label];
+            if (!lastTime || (now - lastTime > cooldownPeriod)) {
                 speak(label);
                 lastSpoken[label] = now;
             }
