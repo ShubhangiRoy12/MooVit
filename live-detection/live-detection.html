@@ -27,6 +27,15 @@
       <video id="video" autoplay muted></video>
       <canvas id="canvas"></canvas>
     </div>
+    
+    <!-- Configurable Cooldown Controls -->
+    <div class="controls">
+      <div class="control-group">
+        <label for="cooldown-slider">Announcement Cooldown: <span id="cooldown-value">10</span> seconds</label>
+        <input type="range" id="cooldown-slider" min="2" max="30" value="10" step="1" aria-valuemin="2" aria-valuemax="30" aria-valuenow="10">
+      </div>
+    </div>
+
     <p class="small-text"><small>Powered by TensorFlow.js COCO-SSD model with speech output</small></p>
   </main>
 
