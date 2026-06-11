@@ -1223,6 +1223,18 @@ a, button, input, .card {
     .newsletter-form button:hover {
       background: var(--button-primary-hover);
     }
+    .footer-legal {
+    margin-top: 2rem;
+}
+
+.footer-legal a {
+    color: var(--text-soft);
+    text-decoration: none;
+}
+
+.footer-legal span {
+    margin: 0 0.5rem;
+}
 
     .footer-bottom {
       text-align: center;
