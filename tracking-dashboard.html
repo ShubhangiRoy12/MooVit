@@ -76,6 +76,216 @@
             transform: translateY(-2px);
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .notification-toggle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            background: white;
+            color: var(--primary);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .notification-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #ef4444;
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-panel {
+            position: fixed;
+            top: 90px;
+            right: 1.5rem;
+            width: min(360px, calc(100vw - 2rem));
+            max-height: calc(100vh - 10rem);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 22px;
+            box-shadow: 0 30px 70px rgba(15, 23, 42, 0.12);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-15px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            z-index: 2000;
+        }
+
+        .notification-panel.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .notification-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .notification-panel-header h2 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .notification-panel-subtitle {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.4;
+        }
+
+        .notification-action {
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 700;
+            padding: 0.35rem 0.6rem;
+            border-radius: 999px;
+        }
+
+        .notification-action:hover {
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .notification-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .notification-filters .filter {
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            background: #f8fafc;
+            color: var(--dark);
+            padding: 0.5rem 0.85rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .notification-filters .filter.active,
+        .notification-filters .filter:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .notification-list {
+            display: grid;
+            gap: 0.85rem;
+            overflow-y: auto;
+            max-height: calc(100vh - 18rem);
+            padding-right: 0.25rem;
+        }
+
+        .notification-item {
+            padding: 0.95rem 1rem;
+            border-radius: 18px;
+            background: #f8fafc;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .notification-item.unread {
+            background: #eef2ff;
+            border-color: rgba(37, 99, 235, 0.22);
+        }
+
+        .notification-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .notification-meta strong {
+            font-size: 0.95rem;
+            color: var(--dark);
+        }
+
+        .notification-meta p {
+            margin: 0;
+            color: var(--gray);
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .notification-actions button {
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 0.8rem;
+            padding: 0.35rem 0.6rem;
+            border-radius: 999px;
+            transition: background 0.2s ease;
+        }
+
+        .notification-actions button:hover {
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        .notification-type {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+        }
+
+        .notification-item.info .notification-type { color: #2563eb; }
+        .notification-item.success .notification-type { color: #16a34a; }
+        .notification-item.warning .notification-type { color: #d97706; }
+        .notification-item.error .notification-type { color: #dc2626; }
+
+        .notification-empty {
+            text-align: center;
+            color: var(--gray);
+            padding: 0.8rem 0;
+        }
+
         /* Main Container */
         .container {
             max-width: 1400px;
@@ -336,7 +546,13 @@
             <a href="main.html" class="logo">
                 <i class="fas fa-truck-moving"></i> MooVit
             </a>
-            <a href="main.html" class="back-btn">← Back to Dashboard</a>
+            <div class="header-actions">
+                <a href="main.html" class="back-btn">← Back to Dashboard</a>
+                <button id="notification-toggle" class="notification-toggle" type="button" aria-label="Open notifications" aria-expanded="false" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationBadge" aria-hidden="true">0</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -368,6 +584,26 @@
             </div>
         </div>
     </div>
+
+  <aside class="notification-panel" id="notificationPanel" aria-hidden="true">
+    <div class="notification-panel-header">
+      <div>
+        <h2>Notifications</h2>
+        <p class="notification-panel-subtitle">Organized alerts for shipments, system status, and important updates.</p>
+      </div>
+      <button id="clearNotifications" class="notification-action" type="button">Clear All</button>
+    </div>
+    <div class="notification-filters" role="tablist" aria-label="Notification categories">
+      <button class="filter active" data-filter="all" type="button">All</button>
+      <button class="filter" data-filter="info" type="button">Info</button>
+      <button class="filter" data-filter="success" type="button">Success</button>
+      <button class="filter" data-filter="warning" type="button">Warning</button>
+      <button class="filter" data-filter="error" type="button">Critical</button>
+    </div>
+    <div class="notification-list" id="notificationList" role="list" aria-live="polite">
+      <div class="notification-empty">No notifications yet. Important shipment alerts will appear here.</div>
+    </div>
+  </aside>
 
     <script>
         // Sample shipment database
@@ -638,6 +874,154 @@
             }
         `;
         document.head.appendChild(style);
+
+        const notificationToggle = document.getElementById('notification-toggle');
+        const notificationPanel = document.getElementById('notificationPanel');
+        const notificationBadge = document.getElementById('notificationBadge');
+        const notificationList = document.getElementById('notificationList');
+        const clearNotificationsBtn = document.getElementById('clearNotifications');
+        const notificationFilters = Array.from(document.querySelectorAll('.notification-filters .filter'));
+        const notificationStorageKey = 'moovit-notifications';
+        let notificationItems = [];
+        let activeNotificationFilter = 'all';
+
+        function formatNotificationTime(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true,
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function loadNotifications() {
+            try {
+                const raw = sessionStorage.getItem(notificationStorageKey);
+                notificationItems = raw ? JSON.parse(raw) : [];
+            } catch (error) {
+                notificationItems = [];
+            }
+        }
+
+        function saveNotifications() {
+            sessionStorage.setItem(notificationStorageKey, JSON.stringify(notificationItems));
+        }
+
+        function getUnreadCount() {
+            return notificationItems.filter(item => !item.read).length;
+        }
+
+        function updateNotificationBadge() {
+            const unread = getUnreadCount();
+            notificationBadge.textContent = unread;
+            notificationBadge.style.display = unread > 0 ? 'inline-flex' : 'none';
+        }
+
+        function getFilteredNotifications() {
+            return activeNotificationFilter === 'all'
+                ? notificationItems
+                : notificationItems.filter(item => item.type === activeNotificationFilter);
+        }
+
+        function createNotificationElement(item) {
+            const entry = document.createElement('article');
+            entry.className = `notification-item ${item.type} ${item.read ? '' : 'unread'}`.trim();
+            entry.setAttribute('role', 'listitem');
+            entry.innerHTML = `
+                <div class="notification-meta">
+                    <strong>${item.title}</strong>
+                    <p>${item.message}</p>
+                    <span class="notification-type">${item.label}</span>
+                    <time datetime="${new Date(item.timestamp).toISOString()}">${formatNotificationTime(item.timestamp)}</time>
+                </div>
+                <div class="notification-actions">
+                    <button type="button" class="mark-read-btn">${item.read ? 'Mark unread' : 'Mark read'}</button>
+                    <button type="button" class="dismiss-btn">Dismiss</button>
+                </div>
+            `;
+
+            entry.querySelector('.mark-read-btn').addEventListener('click', () => {
+                item.read = !item.read;
+                saveNotifications();
+                renderNotifications();
+            });
+            entry.querySelector('.dismiss-btn').addEventListener('click', () => {
+                notificationItems = notificationItems.filter(notification => notification.id !== item.id);
+                saveNotifications();
+                renderNotifications();
+            });
+            return entry;
+        }
+
+        function renderNotifications() {
+            const visibleItems = getFilteredNotifications();
+            notificationList.innerHTML = '';
+
+            if (visibleItems.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'notification-empty';
+                empty.textContent = notificationItems.length === 0 ? 'No notifications yet. Important shipment alerts will appear here.' : 'No notifications found for this category.';
+                notificationList.appendChild(empty);
+                updateNotificationBadge();
+                return;
+            }
+
+            visibleItems.forEach(item => notificationList.appendChild(createNotificationElement(item)));
+            updateNotificationBadge();
+        }
+
+        function setNotificationFilter(filter) {
+            activeNotificationFilter = filter;
+            notificationFilters.forEach(button => button.classList.toggle('active', button.dataset.filter === filter));
+            renderNotifications();
+        }
+
+        function clearAllNotifications() {
+            notificationItems = [];
+            saveNotifications();
+            renderNotifications();
+        }
+
+        function toggleNotificationPanel(event) {
+            event.stopPropagation();
+            notificationPanel.classList.toggle('open');
+            notificationToggle.setAttribute('aria-expanded', String(notificationPanel.classList.contains('open')));
+            notificationPanel.setAttribute('aria-hidden', String(!notificationPanel.classList.contains('open')));
+        }
+
+        function closeNotificationPanel(event) {
+            if (!notificationPanel.contains(event.target) && !notificationToggle.contains(event.target)) {
+                notificationPanel.classList.remove('open');
+                notificationToggle.setAttribute('aria-expanded', 'false');
+                notificationPanel.setAttribute('aria-hidden', 'true');
+            }
+        }
+
+        function addSampleNotifications() {
+            if (notificationItems.length > 0) return;
+            const now = Date.now();
+            notificationItems = [
+                { id: 't1', title: 'Shipment update', message: 'SHIP-12345 has entered Gujarat and is progressing smoothly.', type: 'info', label: 'Info', read: false, timestamp: now - 1000 * 60 * 12 },
+                { id: 't2', title: 'Delivery success', message: 'SHIP-67890 was delivered to Bangalore on time.', type: 'success', label: 'Success', read: true, timestamp: now - 1000 * 60 * 65 },
+                { id: 't3', title: 'Route delay', message: 'Heavy traffic near Surat may delay SHIP-12345 by 30 minutes.', type: 'warning', label: 'Warning', read: false, timestamp: now - 1000 * 60 * 30 },
+                { id: 't4', title: 'Critical alert', message: 'Weather warning issued along the Delhi route. Exercise caution.', type: 'error', label: 'Critical', read: false, timestamp: now - 1000 * 60 * 42 }
+            ];
+            saveNotifications();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNotifications();
+            addSampleNotifications();
+            renderNotifications();
+
+            if (notificationToggle) notificationToggle.addEventListener('click', toggleNotificationPanel);
+            if (clearNotificationsBtn) clearNotificationsBtn.addEventListener('click', clearAllNotifications);
+            notificationFilters.forEach(button => button.addEventListener('click', () => setNotificationFilter(button.dataset.filter)));
+            document.addEventListener('click', closeNotificationPanel);
+            notificationPanel.addEventListener('click', event => event.stopPropagation());
+        });
         
         // Initialize on page load
         window.addEventListener('load', () => {
