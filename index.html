@@ -65,6 +65,10 @@
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg></button>
         </div>
+        <button id="notification-toggle" class="notification-toggle" type="button" aria-expanded="false" aria-label="Open notifications" title="Notifications">
+          <span class="notification-icon" aria-hidden="true">🔔</span>
+          <span class="notification-badge" id="notificationBadge" aria-hidden="true">0</span>
+        </button>
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
           <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
         </button>
@@ -85,6 +89,26 @@
           onclick="openSignupPopup(event)">Sign Up</a></div>
     </div>
   </header>
+
+  <aside class="notification-panel" id="notificationPanel" aria-hidden="true">
+    <div class="notification-panel-header">
+      <div>
+        <h2>Notifications</h2>
+        <p class="notification-panel-subtitle">Recent alerts, system updates and actionable messages.</p>
+      </div>
+      <button id="clearNotifications" class="notification-action" type="button">Clear All</button>
+    </div>
+    <div class="notification-filters" role="tablist" aria-label="Notification categories">
+      <button class="filter active" data-filter="all" type="button">All</button>
+      <button class="filter" data-filter="info" type="button">Info</button>
+      <button class="filter" data-filter="success" type="button">Success</button>
+      <button class="filter" data-filter="warning" type="button">Warning</button>
+      <button class="filter" data-filter="error" type="button">Critical</button>
+    </div>
+    <div class="notification-list" id="notificationList" role="list" aria-live="polite">
+      <div class="notification-empty">No notifications yet. Important alerts will appear here.</div>
+    </div>
+  </aside>
 
   <main class="hero loading">
     <h2>Your Cargo, Our Priority</h2>
@@ -740,6 +764,165 @@
     window.openAdminPopup = function () {
       window.openModal('adminModal');
     };
+  </script>
+  <script>
+    (function () {
+      const storageKey = 'moovit-notifications';
+      const toggle = document.getElementById('notification-toggle');
+      const panel = document.getElementById('notificationPanel');
+      const badge = document.getElementById('notificationBadge');
+      const list = document.getElementById('notificationList');
+      const clearBtn = document.getElementById('clearNotifications');
+      const filters = Array.from(document.querySelectorAll('.notification-filters .filter'));
+      let notifications = [];
+      let activeFilter = 'all';
+
+      const formatTime = (timestamp) => {
+        const date = new Date(timestamp);
+        return date.toLocaleString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+          month: 'short',
+          day: 'numeric'
+        });
+      };
+
+      function loadNotifications() {
+        try {
+          const raw = sessionStorage.getItem(storageKey);
+          notifications = raw ? JSON.parse(raw) : [];
+        } catch (error) {
+          notifications = [];
+        }
+      }
+
+      function saveNotifications() {
+        sessionStorage.setItem(storageKey, JSON.stringify(notifications));
+      }
+
+      function getUnreadCount() {
+        return notifications.filter(item => !item.read).length;
+      }
+
+      function updateBadge() {
+        const unread = getUnreadCount();
+        badge.textContent = unread;
+        badge.style.display = unread > 0 ? 'inline-flex' : 'none';
+      }
+
+      function getFilteredNotifications() {
+        return activeFilter === 'all'
+          ? notifications
+          : notifications.filter(item => item.type === activeFilter);
+      }
+
+      function createNotificationCard(notification) {
+        const wrapper = document.createElement('article');
+        wrapper.className = `notification-item ${notification.type} ${notification.read ? '' : 'unread'}`.trim();
+        wrapper.setAttribute('role', 'listitem');
+
+        wrapper.innerHTML = `
+          <div class="notification-meta">
+            <strong>${notification.title}</strong>
+            <p>${notification.message}</p>
+            <span class="notification-type">${notification.label}</span>
+            <time datetime="${new Date(notification.timestamp).toISOString()}">${formatTime(notification.timestamp)}</time>
+          </div>
+          <div class="notification-actions">
+            <button type="button" class="mark-read-btn">${notification.read ? 'Mark unread' : 'Mark read'}</button>
+            <button type="button" class="dismiss-btn">Dismiss</button>
+          </div>
+        `;
+
+        wrapper.querySelector('.mark-read-btn').addEventListener('click', () => {
+          notification.read = !notification.read;
+          saveNotifications();
+          renderNotifications();
+        });
+
+        wrapper.querySelector('.dismiss-btn').addEventListener('click', () => {
+          notifications = notifications.filter(item => item.id !== notification.id);
+          saveNotifications();
+          renderNotifications();
+        });
+
+        return wrapper;
+      }
+
+      function renderNotifications() {
+        const visible = getFilteredNotifications();
+        list.innerHTML = '';
+
+        if (visible.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'notification-empty';
+          empty.textContent = notifications.length === 0 ? 'No notifications yet. Important alerts will appear here.' : 'No notifications found for this category.';
+          list.appendChild(empty);
+          updateBadge();
+          return;
+        }
+
+        visible.forEach(item => list.appendChild(createNotificationCard(item)));
+        updateBadge();
+      }
+
+      function setFilter(value) {
+        activeFilter = value;
+        filters.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === value));
+        renderNotifications();
+      }
+
+      function clearAllNotifications() {
+        notifications = [];
+        saveNotifications();
+        renderNotifications();
+      }
+
+      function togglePanel() {
+        panel.classList.toggle('open');
+        const open = panel.classList.contains('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        panel.setAttribute('aria-hidden', String(!open));
+      }
+
+      function closePanel(event) {
+        if (!panel.contains(event.target) && !toggle.contains(event.target)) {
+          panel.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          panel.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function addSampleNotifications() {
+        if (notifications.length > 0) return;
+        const now = Date.now();
+        notifications = [
+          { id: 'n1', title: 'Route delay detected', message: 'A delivery route is delayed due to traffic congestion near Chennai.', type: 'warning', label: 'Warning', read: false, timestamp: now - 1000 * 60 * 8 },
+          { id: 'n2', title: 'New shipment assigned', message: 'A new shipment has been assigned to your fleet manager for review.', type: 'info', label: 'Information', read: false, timestamp: now - 1000 * 60 * 32 },
+          { id: 'n3', title: 'Maintenance completed', message: 'Vehicle #42 maintenance completed successfully and is ready for dispatch.', type: 'success', label: 'Success', read: true, timestamp: now - 1000 * 60 * 120 },
+          { id: 'n4', title: 'Critical route alert', message: 'A critical alert has been issued for heavy rain on Route 7. Exercise caution.', type: 'error', label: 'Critical', read: false, timestamp: now - 1000 * 60 * 45 }
+        ];
+        saveNotifications();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadNotifications();
+        addSampleNotifications();
+        renderNotifications();
+
+        if (toggle) toggle.addEventListener('click', (event) => {
+          event.stopPropagation();
+          togglePanel();
+        });
+
+        if (clearBtn) clearBtn.addEventListener('click', clearAllNotifications);
+        filters.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.filter)));
+
+        document.addEventListener('click', closePanel);
+        panel.addEventListener('click', event => event.stopPropagation());
+      });
+    })();
   </script>
 </body>
 
