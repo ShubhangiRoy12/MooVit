@@ -828,6 +828,10 @@ a, button, input, .card {
 
   transform: scale(0.9);
   transition: all 0.3s ease;
+
+  /* Center content */
+  text-align: center;
+  margin: 0 auto;
 }
 
 /* Login + Signup Layout */
@@ -1310,4 +1314,43 @@ a, button, input, .card {
 
 @media (max-width: 768px) {
   .cursor-tail { display: none; }
+}
+.alert-btn.close {
+  background: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--panel-border);
+
+  padding: 10px 24px;
+  border-radius: 10px;
+
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.alert-btn.close:hover {
+  background: var(--panel-border);
+  transform: translateY(-2px);
+}
+.alert-btn.primary {
+  background: var(--primary-color);
+  color: #0e5061;
+
+  padding: 10px 24px;
+  border-radius: 10px;
+
+  border: 1px solid transparent;
+
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.alert-btn.primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
