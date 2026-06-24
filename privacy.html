@@ -1,247 +1,482 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="favicon.png" />
-    <title>Privacy Policy | MoveIt</title>
-    <style>
-      /* Global Styles */
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Poppins", sans-serif;
-      }
-      body {
-        background: #171c23; /* dark base */
-        color: #f5f7fa;
-        line-height: 1.6;
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | MoveIt</title>
 
-      /* Navbar */
-      .navbar {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: rgb(24, 29, 34);
-        padding: 12px 20px;
-        position: relative;
-        color: white;
-      }
-      .logo {
-        font-size: 28px;
-        font-weight: 900;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: white;
-        text-align: center;
-      }
-      .back-btn {
-        position: absolute;
-        left: 20px;
-      }
-      .back-btn a {
-        color: white;
-        text-decoration: none;
-        font-size: 18px;
-        font-weight: bold;
-        transition: 0.3s ease;
-      }
-      .back-btn a:hover {
-        color: #00bfff;
-        transform: translateX(-5px);
-      }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-      /* Hero Section */
-      .hero {
-        background: linear-gradient(rgba(3, 7, 13, 0.9), rgba(10, 31, 68, 0.9)),
-          urlab(2.71% 0.51 -5.4 / 0.9) center/cover no-repeat
-            url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3w5dHx8MHx8fGF8fHx8fHwxNjkwNzE3MDI0&auto=format&fit=crop&w=1470&q=80");
-        color: white;
-        height: 70vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        animation: fadeIn 2s ease-in;
-      }
-      .hero h1 {
-        font-size: 3rem;
-        margin-bottom: 10px;
-        animation: slideDown 1s ease-in-out;
-      }
-      .hero p {
-        font-size: 1.2rem;
-        animation: slideUp 1.5s ease-in-out;
-      }
+<style>
 
-      /* Content Section */
-      .privacy {
-        padding: 60px 10%;
-        max-width: 1000px;
-        margin: auto;
-      }
-      .privacy h2 {
-        font-size: 2rem;
-        margin-bottom: 20px;
-        color: #00bfff;
-        text-align: center;
-      }
-      .privacy p {
-        font-size: 1.05rem;
-        margin-bottom: 20px;
-        color: #dce3f0;
-      }
-      .policy-section {
-        background: #030915;
-        padding: 25px;
-        margin-bottom: 30px;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-        transition: transform 0.3s;
-        animation: zoomIn 1s ease;
-      }
-      .policy-section:hover {
-        transform: translateY(-5px);
-      }
-      .policy-section h3 {
-        margin-bottom: 12px;
-        color: #00bfff;
-      }
+:root{
+    --bg:#FAF6EE;
+    --bg-paper:#F3EDDF;
+    --card:#FFFFFE;
+    --ink:#1E1A16;
+    --muted:#6B6056;
+    --tape:#C9BBA0;
+    --rust:#B5482D;
+    --crate:#2F4A3C;
+    --line:rgba(30,26,22,.14);
+    --shadow:0 18px 40px rgba(30,20,10,.10);
+    --stamp-rot:-6deg;
+}
 
-      /* Footer */
-      footer {
-        background: #04045b;
-        color: white;
-        text-align: center;
-        padding: 20px;
-        margin-top: 40px;
-      }
+.dark{
+    --bg:#100D0A;
+    --bg-paper:#17130F;
+    --card:#1C1713;
+    --ink:#F2EBDE;
+    --muted:#B3A593;
+    --tape:#4A4036;
+    --rust:#E1683F;
+    --crate:#6FA787;
+    --line:rgba(242,235,222,.14);
+    --shadow:0 18px 45px rgba(0,0,0,.55);
+}
 
-      /* Animations */
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      @keyframes slideDown {
-        from {
-          transform: translateY(-50px);
-          opacity: 0;
-        }
-        to {
-          transform: translateY(0);
-          opacity: 1;
-        }
-      }
-      @keyframes slideUp {
-        from {
-          transform: translateY(50px);
-          opacity: 0;
-        }
-        to {
-          transform: translateY(0);
-          opacity: 1;
-        }
-      }
-      @keyframes zoomIn {
-        from {
-          transform: scale(0.9);
-          opacity: 0;
-        }
-        to {
-          transform: scale(1);
-          opacity: 1;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Navbar -->
-    <nav class="navbar">
-      <div class="back-btn">
-        <a href="index.html">&#8592; Back</a>
-      </div>
-      <div class="logo">MoveIt</div>
-    </nav>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-content">
+html{ scroll-behavior:smooth; }
+
+body{
+    font-family:"Source Serif 4",Georgia,serif;
+    background:var(--bg);
+    background-image:
+        radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px);
+    background-size:26px 26px;
+    color:var(--ink);
+    transition:background-color .4s, color .4s;
+}
+
+.eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+}
+
+h1,h2,h3,.display{
+    font-family:"Oswald",sans-serif;
+    text-transform:uppercase;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar{
+    position:sticky;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    padding:18px 8%;
+    background:var(--card);
+    border-bottom:2px solid var(--ink);
+    z-index:10;
+}
+
+.back a{
+    text-decoration:none;
+    color:var(--ink);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.05em;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+}
+.back a:hover{ color:var(--rust); }
+
+.logo{
+    font-family:"Oswald",sans-serif;
+    font-size:24px;
+    font-weight:700;
+    letter-spacing:.12em;
+    color:var(--ink);
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.logo .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--rust);
+    display:inline-block;
+}
+
+.toggle{
+    cursor:pointer;
+    background:transparent;
+    color:var(--ink);
+    border:2px solid var(--ink);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:8px 14px;
+    border-radius:2px;
+}
+.toggle:hover{ background:var(--ink); color:var(--bg); }
+.toggle:focus-visible, .back a:focus-visible{
+    outline:3px solid var(--rust);
+    outline-offset:2px;
+}
+
+/* ---------- Hero / Manifest header ---------- */
+
+.hero{
+    max-width:980px;
+    margin:0 auto;
+    padding:64px 25px 0;
+}
+
+.manifest-head{
+    border:2px solid var(--ink);
+    background:var(--card);
+    box-shadow:var(--shadow);
+    position:relative;
+    padding:46px 40px 38px;
+    overflow:visible;
+}
+
+.manifest-head::before{
+    content:"";
+    position:absolute;
+    top:-10px; left:30px; right:30px;
+    height:18px;
+    background:
+        radial-gradient(circle at 8px 9px, transparent 7px, var(--bg-paper) 7.5px) repeat-x;
+    background-size:18px 18px;
+}
+
+.tag-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:18px;
+}
+
+.tag-meta{ font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); letter-spacing:.06em; }
+.tag-meta span{ color:var(--ink); font-weight:600; }
+
+.stamp{
+    font-family:"Oswald",sans-serif;
+    font-size:13px;
+    letter-spacing:.16em;
+    color:var(--rust);
+    border:3px solid var(--rust);
+    border-radius:6px;
+    padding:8px 14px;
+    transform:rotate(var(--stamp-rot));
+    text-transform:uppercase;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+.hero h1{
+    font-size:54px;
+    line-height:1.02;
+    margin:26px 0 10px;
+    letter-spacing:.01em;
+}
+
+.hero .sub{
+    font-family:"Source Serif 4",serif;
+    font-size:18px;
+    color:var(--muted);
+    max-width:560px;
+    line-height:1.6;
+}
+
+.perforation{
+    height:0;
+    border-bottom:2px dashed var(--tape);
+    margin:34px 0 0;
+    position:relative;
+}
+.perforation::before,.perforation::after{
+    content:"";
+    position:absolute;
+    top:-7px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--ink);
+}
+.perforation::before{ left:-9px; }
+.perforation::after{ right:-9px; }
+
+/* ---------- Intro ---------- */
+
+.container{
+    max-width:980px;
+    margin:auto;
+    padding:60px 25px 90px;
+}
+
+.intro{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:28px;
+    align-items:start;
+    margin-bottom:56px;
+}
+
+.intro .num{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:.08em;
+    padding-top:6px;
+}
+.intro .num strong{
+    display:block;
+    font-family:"Oswald",sans-serif;
+    font-size:46px;
+    color:var(--crate);
+    line-height:1;
+    margin-bottom:6px;
+}
+
+.intro h2{
+    font-size:26px;
+    margin-bottom:12px;
+    letter-spacing:.02em;
+}
+
+.intro p{
+    color:var(--muted);
+    font-size:17px;
+    line-height:1.75;
+    max-width:620px;
+}
+
+/* ---------- Manifest entries (cards) ---------- */
+
+.manifest{
+    border-top:2px solid var(--ink);
+}
+
+.entry{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:24px;
+    padding:34px 4px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+}
+
+.entry:hover{ background:var(--bg-paper); }
+
+.entry .code{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:13px;
+    color:var(--rust);
+    letter-spacing:.04em;
+    padding-top:4px;
+}
+.entry .code small{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:.12em;
+    margin-top:4px;
+    text-transform:uppercase;
+}
+
+.entry h3{
+    font-size:19px;
+    letter-spacing:.02em;
+    margin-bottom:9px;
+    color:var(--ink);
+}
+
+.entry p{
+    font-family:"Source Serif 4",serif;
+    color:var(--muted);
+    line-height:1.75;
+    font-size:16px;
+    max-width:600px;
+}
+
+.entry p b{ color:var(--ink); font-weight:600; }
+
+/* ---------- Footer note / seal ---------- */
+
+.seal-block{
+    margin-top:54px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding-top:28px;
+    border-top:2px dashed var(--tape);
+}
+
+.update{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.05em;
+}
+.update b{ color:var(--ink); }
+
+.crate-seal{
+    width:78px;height:78px;
+    border:3px solid var(--crate);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    transform:rotate(6deg);
+}
+.crate-seal span{
+    font-family:"Oswald",sans-serif;
+    font-size:9.5px;
+    letter-spacing:.1em;
+    color:var(--crate);
+    text-align:center;
+    text-transform:uppercase;
+    line-height:1.4;
+}
+
+footer{
+    padding:30px 8%;
+    text-align:center;
+    background:var(--ink);
+    color:var(--bg);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;
+    letter-spacing:.06em;
+}
+
+@media(prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+}
+
+@media(max-width:720px){
+    .hero h1{ font-size:36px; }
+    .manifest-head{ padding:34px 22px 28px; }
+    .intro{ grid-template-columns:1fr; }
+    .entry{ grid-template-columns:1fr; gap:8px; }
+    .entry .code{ display:flex; align-items:center; gap:8px; }
+    .entry .code small{ margin:0; }
+    .navbar{ padding:14px 5%; }
+    .seal-block{ flex-direction:column-reverse; align-items:flex-start; }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<nav class="navbar">
+    <div class="back"><a href="index.html">&larr; Back</a></div>
+    <div class="logo"><span class="dot"></span>MoveIt</div>
+    <button class="toggle" onclick="mode()">Night mode</button>
+</nav>
+
+<section class="hero">
+    <div class="manifest-head">
+        <div class="tag-row">
+            <div class="tag-meta">MANIFEST NO. <span>PP&#8209;2025&#8209;09</span><br>ISSUED BY MOVEIT LOGISTICS</div>
+            <div class="stamp">Privacy Sealed</div>
+        </div>
         <h1>Privacy Policy</h1>
-        <p>How MoveIt protects your data and respects your rights.</p>
-      </div>
-    </section>
+        <p class="sub">Every box we move is logged, labeled and accounted for. We handle your personal information with the same care &mdash; nothing goes missing, nothing goes where it shouldn't.</p>
+        <div class="perforation"></div>
+    </div>
+</section>
 
-    <!-- Privacy Content -->
-    <section class="privacy">
-      <h2>Our Commitment to Privacy</h2>
-      <p>
-        At <b>MoveIt</b>, your trust is our priority. We are committed to
-        protecting your personal data while ensuring transparency and safety in
-        how we use it.
-      </p>
+<section class="container">
 
-      <div class="policy-section">
-        <h3>1. Information We Collect</h3>
-        <p>
-          We collect details such as your name, contact information, address,
-          and payment details when you use our services.
-        </p>
-      </div>
+    <div class="intro">
+        <div class="num"><strong>00</strong>Cover note</div>
+        <div>
+            <h2>Our commitment</h2>
+            <p>At <b>MoveIt</b>, we respect your privacy and treat your personal information the way we'd want our own treated &mdash; secured, tracked, and never left unattended on the truck.</p>
+        </div>
+    </div>
 
-      <div class="policy-section">
-        <h3>2. How We Use Your Information</h3>
-        <p>
-          Your information helps us deliver moving services, process payments,
-          improve our logistics, and provide timely updates.
-        </p>
-      </div>
+    <div class="manifest">
 
-      <div class="policy-section">
-        <h3>3. Data Security</h3>
-        <p>
-          We follow strict security practices to safeguard your data. While no
-          system is 100% secure, we constantly improve our safeguards to protect
-          you.
-        </p>
-      </div>
+        <div class="entry">
+            <div class="code">ITEM&nbsp;01<small>Collected</small></div>
+            <div>
+                <h3>Information we collect</h3>
+                <p>We collect your <b>name, contact details, address and payment information</b> required to provide moving services &mdash; nothing more than the job needs.</p>
+            </div>
+        </div>
 
-      <div class="policy-section">
-        <h3>4. Sharing of Information</h3>
-        <p>
-          We never sell your data. We only share it with trusted partners such
-          as payment processors and logistics teams when necessary.
-        </p>
-      </div>
+        <div class="entry">
+            <div class="code">ITEM&nbsp;02<small>Purpose</small></div>
+            <div>
+                <h3>Usage of data</h3>
+                <p>Your information helps us <b>manage bookings, improve logistics, process payments</b> and keep you updated from pickup to delivery.</p>
+            </div>
+        </div>
 
-      <div class="policy-section">
-        <h3>5. Your Rights</h3>
-        <p>
-          You have the right to access, update, or request deletion of your
-          personal data at any time. Contact us for any privacy-related
-          concerns.
-        </p>
-      </div>
+        <div class="entry">
+            <div class="code">ITEM&nbsp;03<small>Safeguard</small></div>
+            <div>
+                <h3>Data security</h3>
+                <p>We use industry security practices to <b>protect your information from unauthorized access</b>, in transit and at rest.</p>
+            </div>
+        </div>
 
-      <div class="policy-section">
-        <h3>6. Policy Updates</h3>
-        <p>
-          Our Privacy Policy may be updated periodically. Updates will be posted
-          here with the effective date.
-        </p>
-      </div>
+        <div class="entry">
+            <div class="code">ITEM&nbsp;04<small>Disclosure</small></div>
+            <div>
+                <h3>Sharing information</h3>
+                <p>We <b>never sell your personal data</b>. Information is shared only with the service partners necessary to complete your move.</p>
+            </div>
+        </div>
 
-      <p><b>Last updated:</b> September 24, 2025</p>
-    </section>
+        <div class="entry">
+            <div class="code">ITEM&nbsp;05<small>Control</small></div>
+            <div>
+                <h3>Your rights</h3>
+                <p>You can request <b>access, correction or deletion</b> of your personal information at any time &mdash; just ask.</p>
+            </div>
+        </div>
 
-    <!-- Footer -->
-    <footer>
-      <p>© 2025 MoveIt. All Rights Reserved.</p>
-    </footer>
-  </body>
+        <div class="entry">
+            <div class="code">ITEM&nbsp;06<small>Revisions</small></div>
+            <div>
+                <h3>Policy updates</h3>
+                <p>Any changes to this policy will <b>always be posted on this page</b> first, so you're never tracking a stale version.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="seal-block">
+        <div class="update"><b>Last updated:</b> September 24, 2025</div>
+        <div class="crate-seal"><span>Handled<br>with<br>care</span></div>
+    </div>
+
+</section>
+
+<footer>&copy; 2025 MoveIt. All rights reserved.</footer>
+
+<script>
+function mode(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
 </html>
