@@ -1311,3 +1311,56 @@ a, button, input, .card {
 @media (max-width: 768px) {
   .cursor-tail { display: none; }
 }
+.footer-legal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+.footer-legal a {
+    color: #555;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.footer-legal a:hover {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+.footer-legal span {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 14px;
+    color: #777;
+    letter-spacing: 0.3px;
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+    .footer-legal {
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .footer-bottom p {
+        font-size: 13px;
+        padding: 0 15px;
+    }
+}
