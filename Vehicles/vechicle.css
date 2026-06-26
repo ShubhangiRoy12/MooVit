@@ -30,6 +30,7 @@ body {
     color: #333;
     line-height: 1.6;
     overflow-x: hidden;
+    overflow-y: auto;
 }
 
 /* ===============================
@@ -1586,3 +1587,10 @@ body {
 .transition-bounce {
     transition: all var(--transition-bounce);
 }
+
+/* Fix #737: Chart canvas height to prevent stretching */
+.chart-container canvas {
+    height: 300px !important;
+    width: 100% !important;
+}
+
