@@ -624,6 +624,8 @@ a, button, input, .card {
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
+      -webkit-tap-highlight-color: transparent; /* ADD THIS LINE */
+
     }
 
     .card::before {
@@ -671,6 +673,19 @@ a, button, input, .card {
       transform: translateY(-5px);
       box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
     }
+    .card:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    opacity: 1 !important;
+    filter: none !important;
+    background: var(--panel-bg) !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card:active::before,
+  .card:active::after {
+  opacity: 0 !important;
+}
 
     .card-content {
       position: relative;
@@ -747,7 +762,7 @@ a, button, input, .card {
       z-index: 999;
       opacity: 0;
       visibility: hidden;
-      transition: 0.3s;
+      transition: opacity 0.3s;
     }
 
     .overlay.active {
@@ -812,23 +827,30 @@ a, button, input, .card {
 .modal-wrapper,
 .admin-container-popup,
 .service-alert {
-  position: relative;
-
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
   width: 90%;
-  max-width: 950px;
-
+  max-width: 480px;
+  padding: 2.5rem;
+  text-align: center;
   background: var(--modal-bg);
-
   border-radius: 24px;
-  overflow: hidden;
-
   border: 1px solid var(--panel-border);
-
   box-shadow: 0 25px 60px rgba(0,0,0,0.4);
-
-  transform: scale(0.9);
+  z-index: 10000;
+  opacity: 0;
+  visibility: hidden;
   transition: all 0.3s ease;
 }
+
+.service-alert.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
 
 /* Login + Signup Layout */
 .modal-wrapper {
