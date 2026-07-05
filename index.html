@@ -22,6 +22,8 @@
 </head>
 
 <body data-theme="light">
+accessibility-fix
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
    <div class="cursor"></div>
 
   <div class="cursor-tail">
@@ -36,7 +38,7 @@
 
   <div class="particles" id="particles"></div>
 
-  <header id="main-header" class="modern-header">
+  <header id="main-header" class="modern-header" role="banner">
     <div class="header-content">
       <a href="#" class="brand-logo">
         <span class="logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -48,7 +50,7 @@
           </svg></span>
         <span class="logo-text">Transport<span class="highlight">Co.</span></span>
       </a>
-      <nav class="desktop-nav">
+      <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link active">Home</a></li>
           <li><a href="services.html" class="nav-link">Services</a></li>
@@ -67,26 +69,28 @@
         </div>
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
           <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle-label">Dark Mode</span>
         </button>
         <div class="auth-divider"></div>
-        <a href="#" onclick="openLoginPopup(event)" class="btn-text">Login</a>
-        <a href="#" onclick="openSignupPopup(event)" class="btn-header-cta">Sign Up</a>
-        <button class="mobile-toggle"><span class="bar"></span><span class="bar"></span><span
+        <a href="#" onclick="openLoginPopup()" class="btn-text">Login</a>
+        <a href="#" onclick="openSignupPopup()" class="btn-header-cta">Sign Up</a>
+        <button class="mobile-toggle" aria-label="Toggle mobile menu" aria-expanded="false"><span class="bar"></span><span class="bar"></span><span
             class="bar"></span></button>
       </div>
     </div>
-    <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu">
       <a href="index.html">Home</a><a href="services.html">Services</a><a href="#">Tracking</a><a
         href="contact.html">Contact</a>
       <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
         <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+        <span class="theme-toggle-label">Dark Mode</span>
       </button>
-      <div class="mobile-auth"><a href="#" onclick="openLoginPopup(event)">Login</a><a href="#"
-          onclick="openSignupPopup(event)">Sign Up</a></div>
+      <div class="mobile-auth"><a href="#" onclick="openLoginPopup()">Login</a><a href="#"
+          onclick="openSignupPopup()">Sign Up</a></div>
     </div>
   </header>
 
-  <main class="hero loading">
+  <main id="main-content" class="hero loading" role="main">
     <h2>Your Cargo, Our Priority</h2>
     <p>Seamless and reliable global shipping solutions, tailored for your business. Fast, secure, and always on time.
     </p>
@@ -356,7 +360,7 @@
     </div>
   </div>
 
-  <footer class="loading">
+  <footer class="loading" role="contentinfo">
     <div class="footer-container">
       <div class="footer-about">
         <h3>Transport Co.</h3>
@@ -456,7 +460,6 @@
     </div>
   </footer>
 
-  <button id="scrollToTopBtn" title="Scroll to Top">&#8679;</button>
   <script>
     const root = document.documentElement;
     const body = document.body;
@@ -469,10 +472,12 @@
 
       themeButtons.forEach(button => {
         const icon = button.querySelector('.theme-toggle-icon');
+        const label = button.querySelector('.theme-toggle-label');
         const darkMode = theme === 'dark';
 
         button.setAttribute('aria-pressed', String(darkMode));
         if (icon) icon.textContent = darkMode ? '☀️' : '🌙';
+        if (label) label.textContent = darkMode ? 'Light Mode' : 'Dark Mode';
       });
     }
 
@@ -520,8 +525,9 @@
     const toggle = document.querySelector('.mobile-toggle');
     const menu = document.querySelector('.mobile-menu');
     toggle.addEventListener('click', () => {
-      menu.classList.toggle('active');
-      document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : 'auto';
+      const isActive = menu.classList.toggle('active');
+      document.body.style.overflow = isActive ? 'hidden' : 'auto';
+      toggle.setAttribute('aria-expanded', isActive);
     });
 
     // --- Modal Logic ---
