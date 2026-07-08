@@ -122,8 +122,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Format message with better typography
+        // Security fix: build the message using safe DOM text nodes instead of
+        // innerHTML, so user input can never be interpreted as HTML/JS (XSS).
         const messageText = document.createElement('p');
-        messageText.innerHTML = message.replace(/\n/g, '<br>');
+        const lines = message.split('\n');
+        lines.forEach((line, index) => {
+            messageText.appendChild(document.createTextNode(line));
+            if (index < lines.length - 1) {
+                messageText.appendChild(document.createElement('br'));
+            }
+        });
         messageBubble.appendChild(messageText);
 
         messageDiv.appendChild(messageBubble);
