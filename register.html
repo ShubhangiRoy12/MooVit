@@ -124,6 +124,74 @@
     .auth-container a:hover {
       text-decoration: underline;
     }
+
+    /* Password Strength Indicator & Checklist Styling */
+    .password-strength-container {
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+    
+    .strength-meter-bar {
+      height: 4px;
+      width: 100%;
+      background-color: #e5e7eb;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      margin-top: 4px;
+    }
+    
+    .strength-meter-fill {
+      height: 100%;
+      width: 0;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+    
+    .strength-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      margin-bottom: 6px;
+      display: block;
+    }
+    
+    .password-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    
+    .checklist-item {
+      font-size: 11px;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease;
+    }
+    
+    .checklist-item.valid {
+      color: #10b981;
+    }
+    
+    .checklist-item.invalid {
+      color: #ef4444;
+    }
+
+    .match-warning {
+      font-size: 12px;
+      color: #ef4444;
+      margin-top: 4px;
+      display: none;
+      font-weight: 500;
+    }
+    
+    .match-warning.visible {
+      display: block;
+    }
   </style>
 </head>
 
@@ -139,25 +207,133 @@
       </label>
       <label>Password
         <input id="pwd" type="password" placeholder="Create password" required>
+        <div class="password-strength-container">
+          <span class="strength-text" id="strength-text">Strength: Empty</span>
+          <div class="strength-meter-bar">
+            <div class="strength-meter-fill" id="strength-fill"></div>
+          </div>
+          <ul class="password-checklist">
+            <li class="checklist-item" id="req-length">✗ Min 8 characters</li>
+            <li class="checklist-item" id="req-uppercase">✗ One uppercase</li>
+            <li class="checklist-item" id="req-number">✗ One number</li>
+            <li class="checklist-item" id="req-special">✗ One special char</li>
+          </ul>
+        </div>
       </label>
       <label>Confirm Password
         <input id="cpwd" type="password" placeholder="Confirm password" required>
+        <div id="match-warning" class="match-warning">Passwords do not match</div>
       </label>
-      <div id="error-msg" style="color: #ffb3b3; text-align:center; margin-top:10px;"></div>
+      <div id="error-msg" style="color: #dc2626; text-align:center; margin-top:10px; font-size:14px; font-weight:500;"></div>
       <button type="submit">Register</button>
       <p>Already have an account? <a href="login.html">Login</a></p>
     </form>
   </div>
   <script>
+    const pwdInput = document.getElementById('pwd');
+    const cpwdInput = document.getElementById('cpwd');
+    const strengthText = document.getElementById('strength-text');
+    const strengthFill = document.getElementById('strength-fill');
+    const matchWarning = document.getElementById('match-warning');
+
+    const reqLength = document.getElementById('req-length');
+    const reqUppercase = document.getElementById('req-uppercase');
+    const reqNumber = document.getElementById('req-number');
+    const reqSpecial = document.getElementById('req-special');
+
+    function validatePassword() {
+      const val = pwdInput.value;
+      
+      const checks = {
+        length: val.length >= 8,
+        uppercase: /[A-Z]/.test(val),
+        number: /[0-9]/.test(val),
+        special: /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(val)
+      };
+
+      // Update checklist UI
+      updateChecklistItem(reqLength, checks.length, 'Min 8 characters');
+      updateChecklistItem(reqUppercase, checks.uppercase, 'One uppercase');
+      updateChecklistItem(reqNumber, checks.number, 'One number');
+      updateChecklistItem(reqSpecial, checks.special, 'One special char');
+
+      // Calculate score (0-4)
+      let score = 0;
+      if (val.length > 0) {
+        if (checks.length) score++;
+        if (checks.uppercase) score++;
+        if (checks.number) score++;
+        if (checks.special) score++;
+      }
+
+      // Update strength meter UI
+      let fillWidth = '0%';
+      let fillColor = '#e5e7eb';
+      let label = 'Empty';
+
+      if (val.length > 0) {
+        if (score <= 2) {
+          fillWidth = '33%';
+          fillColor = '#ef4444'; // Red
+          label = 'Weak';
+        } else if (score === 3) {
+          fillWidth = '66%';
+          fillColor = '#f59e0b'; // Orange
+          label = 'Moderate';
+        } else {
+          fillWidth = '100%';
+          fillColor = '#10b981'; // Green
+          label = 'Strong';
+        }
+      }
+
+      strengthFill.style.width = fillWidth;
+      strengthFill.style.backgroundColor = fillColor;
+      strengthText.textContent = `Strength: ${label}`;
+      strengthText.style.color = val.length > 0 ? fillColor : '#6b7280';
+      
+      checkMatch();
+    }
+
+    function updateChecklistItem(element, isValid, text) {
+      if (isValid) {
+        element.textContent = '✓ ' + text;
+        element.classList.add('valid');
+        element.classList.remove('invalid');
+      } else {
+        element.textContent = '✗ ' + text;
+        element.classList.remove('valid');
+        if (pwdInput.value.length > 0) {
+          element.classList.add('invalid');
+        } else {
+          element.classList.remove('invalid');
+        }
+      }
+    }
+
+    function checkMatch() {
+      if (cpwdInput.value.length > 0) {
+        if (pwdInput.value !== cpwdInput.value) {
+          matchWarning.classList.add('visible');
+        } else {
+          matchWarning.classList.remove('visible');
+        }
+      } else {
+        matchWarning.classList.remove('visible');
+      }
+    }
+
+    pwdInput.addEventListener('input', validatePassword);
+    cpwdInput.addEventListener('input', checkMatch);
+
     document.getElementById('register-form').addEventListener('submit', function (e) {
       e.preventDefault();
       const name = document.getElementById('name').value.trim();
       const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('pwd').value;
-      const confirmPassword = document.getElementById('cpwd').value;
+      const password = pwdInput.value;
+      const confirmPassword = cpwdInput.value;
       const errorMsg = document.getElementById('error-msg');
       errorMsg.textContent = '';
-
 
       // Check for empty fields
       if (!name || !email || !password || !confirmPassword) {
@@ -179,11 +355,10 @@
         return;
       }
 
-      // Password strength validation
-      // Minimum 8 characters, at least one uppercase, one lowercase, one digit, and one special character
+      // Password strength validation (all 4 criteria must be met)
       const strongPasswordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,}$/;
       if (!strongPasswordPattern.test(password)) {
-        errorMsg.textContent = 'Password must be at least 8 characters and include uppercase, lowercase, number, and special character.';
+        errorMsg.textContent = 'Please enter a strong password meeting all criteria.';
         return;
       }
 
