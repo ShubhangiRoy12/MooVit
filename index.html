@@ -1,6 +1,8 @@
+
+Index · HTML
 <!DOCTYPE html>
 <html lang="en">
-
+ 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,17 +15,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="transport.css">
+  <style>
+    /* Visually hidden but accessible to screen readers */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
   <script>
     (() => {
-      const savedTheme = localStorage.getItem('moovit-theme') || 'light';
-      document.documentElement.setAttribute('data-theme', savedTheme);
+      try {
+        const savedTheme = localStorage.getItem('moovit-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } catch (err) {
+        // localStorage can throw in private browsing / restricted contexts
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
     })();
   </script>
 </head>
-
+ 
 <body data-theme="light">
-   <div class="cursor"></div>
-
+  <div class="cursor"></div>
+ 
   <div class="cursor-tail">
     <div class="circle"></div>
     <div class="circle"></div>
@@ -31,14 +52,14 @@
     <div class="circle"></div>
     <div class="circle"></div>
   </div>
-
+ 
   <script src="cursor.js"></script>
-
+ 
   <div class="particles" id="particles"></div>
-
+ 
   <header id="main-header" class="modern-header">
     <div class="header-content">
-      <a href="#" class="brand-logo">
+      <a href="index.html" class="brand-logo">
         <span class="logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="1" y="3" width="15" height="13"></rect>
@@ -52,18 +73,21 @@
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link active">Home</a></li>
           <li><a href="services.html" class="nav-link">Services</a></li>
-          <li><a href="#" class="nav-link">Tracking</a></li>
+          <li><a href="tracking-dashboard.html" class="nav-link">Tracking</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
       <div class="header-actions">
         <div class="search-bar-mini">
-          <input type="text" placeholder="Track ID...">
-          <button><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <label for="header-tracking-id" class="sr-only">Track ID</label>
+          <input type="text" id="header-tracking-id" placeholder="Track ID...">
+          <button type="button" onclick="goToTracking('header-tracking-id')" aria-label="Track shipment">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg></button>
+            </svg>
+          </button>
         </div>
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
           <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
@@ -71,21 +95,24 @@
         <div class="auth-divider"></div>
         <a href="#" onclick="openLoginPopup(event)" class="btn-text">Login</a>
         <a href="#" onclick="openSignupPopup(event)" class="btn-header-cta">Sign Up</a>
-        <button class="mobile-toggle"><span class="bar"></span><span class="bar"></span><span
-            class="bar"></span></button>
+        <button class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"
+          aria-controls="mobileMenu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html">Home</a><a href="services.html">Services</a><a href="#">Tracking</a><a
+      <a href="index.html">Home</a><a href="services.html">Services</a><a href="tracking-dashboard.html">Tracking</a><a
         href="contact.html">Contact</a>
-      <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+      <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle color theme"
+        aria-pressed="false">
         <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
       </button>
       <div class="mobile-auth"><a href="#" onclick="openLoginPopup(event)">Login</a><a href="#"
           onclick="openSignupPopup(event)">Sign Up</a></div>
     </div>
   </header>
-
+ 
   <main class="hero loading">
     <h2>Your Cargo, Our Priority</h2>
     <p>Seamless and reliable global shipping solutions, tailored for your business. Fast, secure, and always on time.
@@ -93,8 +120,9 @@
     <div class="hero-actions">
       <a href="#" class="btn-hero" onclick="openSignupPopup(event)">Get Started Today</a>
       <div class="tracking-wrapper">
-        <input type="text" placeholder="Enter Tracking ID...">
-        <button>Track Parcel</button>
+        <label for="hero-tracking-id" class="sr-only">Enter Tracking ID</label>
+        <input type="text" id="hero-tracking-id" placeholder="Enter Tracking ID...">
+        <button type="button" onclick="goToTracking('hero-tracking-id')">Track Parcel</button>
       </div>
     </div>
     <div class="hero-brands">
@@ -104,7 +132,7 @@
       </div>
     </div>
   </main>
-
+ 
   <section class="services-section loading">
     <h2 class="services-title">Our Premium Services</h2>
     <div class="grid-container">
@@ -157,19 +185,21 @@
       </div>
     </div>
   </section>
-
+ 
   <!-- ABOUT SUMMARY (embedded for smoother homepage flow) -->
   <section id="about" class="about-section">
     <div class="about-container">
       <h2 class="section-title">About TransportCo</h2>
-      <p class="section-subtitle">We move goods with precision and care — combining modern logistics technology with human-first service to keep your business moving.</p>
-
+      <p class="section-subtitle">We move goods with precision and care — combining modern logistics technology with
+        human-first service to keep your business moving.</p>
+ 
       <div class="about-grid">
         <div class="mission-card">
           <h3>Our Mission</h3>
-          <p>Delivering fast, reliable, and secure logistics solutions globally, with real-time visibility and exceptional customer support.</p>
+          <p>Delivering fast, reliable, and secure logistics solutions globally, with real-time visibility and
+            exceptional customer support.</p>
         </div>
-
+ 
         <div class="features-grid">
           <div class="feature-card">
             <div class="feature-icon">🚚</div>
@@ -190,20 +220,20 @@
       </div>
     </div>
   </section>
-
+ 
   <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
-
-  <div class="service-alert" id="serviceAlert">
-    <h3>🔒 Premium Access</h3>
+ 
+  <div class="service-alert" id="serviceAlert" role="dialog" aria-labelledby="serviceAlertTitle">
+    <h3 id="serviceAlertTitle">🔒 Premium Access</h3>
     <p>Please login to access detailed service information and pricing.</p>
     <div class="alert-buttons">
       <a href="#" onclick="openLoginPopup(event); closeServiceAlert();" class="alert-btn primary">Login Now</a>
       <button class="alert-btn close" onclick="closeServiceAlert()">Close</button>
     </div>
   </div>
-
+ 
   <!-- LOGIN MODAL -->
-  <div class="login-modal" id="loginModal">
+  <div class="login-modal" id="loginModal" role="dialog" aria-labelledby="loginModalTitle">
     <div class="modal-wrapper">
       <div class="modal-left">
         <div class="modal-brand">
@@ -219,8 +249,8 @@
         </div>
       </div>
       <div class="modal-right">
-        <button class="close-btn" onclick="closeAllModals()">&times;</button>
-        <h2>Login</h2>
+        <button class="close-btn" onclick="closeAllModals()" aria-label="Close login dialog">&times;</button>
+        <h2 id="loginModalTitle">Login</h2>
         <form id="login-form-popup" class="form-group">
           <div class="input-group">
             <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -228,6 +258,7 @@
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
               <polyline points="22,6 12,13 2,6"></polyline>
             </svg>
+            <label for="popup-email" class="sr-only">Email Address</label>
             <input type="email" id="popup-email" name="email" required placeholder="Email Address">
           </div>
           <div class="input-group" style="margin-top:1rem;">
@@ -236,9 +267,10 @@
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
+            <label for="popup-password" class="sr-only">Password</label>
             <input type="password" id="popup-password" name="password" required placeholder="Password">
           </div>
-          <div id="popup-error-msg" class="error-message"></div>
+          <div id="popup-error-msg" class="error-message" role="alert" aria-live="polite"></div>
           <button type="submit" class="login-submit-btn" style="margin-top:1.5rem;">Login</button>
         </form>
         <p style="text-align:center; color:#94a3b8; font-size:0.9rem; margin-top: 1rem;">
@@ -252,9 +284,9 @@
       </div>
     </div>
   </div>
-
+ 
   <!-- SIGNUP MODAL -->
-  <div class="signup-modal" id="signupModal">
+  <div class="signup-modal" id="signupModal" role="dialog" aria-labelledby="signupModalTitle">
     <div class="modal-wrapper">
       <div class="modal-left signup-bg">
         <div class="modal-brand">
@@ -270,8 +302,8 @@
         </div>
       </div>
       <div class="modal-right">
-        <button class="close-btn" onclick="closeAllModals()">&times;</button>
-        <h2>Sign Up</h2>
+        <button class="close-btn" onclick="closeAllModals()" aria-label="Close signup dialog">&times;</button>
+        <h2 id="signupModalTitle">Sign Up</h2>
         <form id="signup-form-popup" class="form-group">
           <div class="input-group">
             <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -279,6 +311,7 @@
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
+            <label for="signup-name" class="sr-only">Full Name</label>
             <input type="text" id="signup-name" name="name" placeholder="Full Name" required>
           </div>
           <div class="input-group" style="margin-top:1rem;">
@@ -287,6 +320,7 @@
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
               <polyline points="22,6 12,13 2,6"></polyline>
             </svg>
+            <label for="signup-email" class="sr-only">Email Address</label>
             <input type="email" id="signup-email" name="email" placeholder="Email Address" required>
           </div>
           <div class="input-group" style="margin-top:1rem;">
@@ -295,6 +329,7 @@
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
+            <label for="signup-password" class="sr-only">Create Password</label>
             <input type="password" id="signup-password" name="password" placeholder="Create Password" required>
           </div>
           <div class="input-group" style="margin-top:1rem;">
@@ -304,32 +339,33 @@
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               <path d="M12 15v2"></path>
             </svg>
+            <label for="signup-confirm-password" class="sr-only">Confirm Password</label>
             <input type="password" id="signup-confirm-password" name="confirmPassword" placeholder="Confirm Password"
               required>
           </div>
           <div class="checkbox-group">
             <label class="checkbox-label">
               <input type="checkbox" id="terms-checkbox" name="agreeTerms" required>
-              I agree to the <a href="#">Terms and Conditions</a>
+              I agree to the <a href="terms.html">Terms and Conditions</a>
             </label>
           </div>
-          <div id="signup-error-msg" class="error-message"></div>
+          <div id="signup-error-msg" class="error-message" role="alert" aria-live="polite"></div>
           <button type="submit" class="signup-submit-btn" style="margin-top:1rem;">Create Account</button>
         </form>
         <p style="text-align:center; color:#94a3b8; font-size:0.9rem; margin-top: 1rem;">
-          Already have an account? <a href="#" onclick="openLoginPopup();"
+          Already have an account? <a href="#" onclick="openLoginPopup(event); closeAllModals();"
             style="color:#2563eb; font-weight:600;">Login</a>
         </p>
       </div>
     </div>
   </div>
-
+ 
   <!-- ADMIN MODAL -->
-  <div class="admin-modal" id="adminModal">
+  <div class="admin-modal" id="adminModal" role="dialog" aria-labelledby="adminModalTitle">
     <div class="admin-container-popup">
-      <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      <button class="close-btn" onclick="closeAllModals()" aria-label="Close admin dialog">&times;</button>
       <div class="admin-badge">Admin Access</div>
-      <h2 style="color:white; margin-bottom:1.5rem; margin-top:0;">Control Panel</h2>
+      <h2 id="adminModalTitle" style="color:white; margin-bottom:1.5rem; margin-top:0;">Control Panel</h2>
       <form id="admin-form-popup" class="form-group">
         <div class="input-group">
           <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -337,6 +373,7 @@
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
+          <label for="admin-id" class="sr-only">Admin Username</label>
           <input type="text" id="admin-id" name="adminId" placeholder="Admin Username" required>
         </div>
         <div class="input-group" style="margin-top:1rem;">
@@ -345,9 +382,10 @@
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
+          <label for="admin-password" class="sr-only">Secure Password</label>
           <input type="password" id="admin-password" name="adminPassword" placeholder="Secure Password" required>
         </div>
-        <div id="admin-error-msg" class="error-message"></div>
+        <div id="admin-error-msg" class="error-message" role="alert" aria-live="polite"></div>
         <button type="submit" class="admin-submit-btn" style="margin-top:1.5rem;">Access Dashboard</button>
         <div class="security-note">
           <span>🔒</span> <strong>Security Notice:</strong> Admin access is logged and monitored.
@@ -355,7 +393,7 @@
       </form>
     </div>
   </div>
-
+ 
   <footer class="loading">
     <div class="footer-container">
       <div class="footer-about">
@@ -363,7 +401,7 @@
         <p>Your trusted logistics partner — ensuring safe, fast, and reliable delivery every time with innovative
           solutions and unmatched customer service excellence across the globe.</p>
       </div>
-
+ 
       <div class="footer-links">
         <h4><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -378,18 +416,18 @@
           <li><a href="feedback.html">Feedback</a></li>
         </ul>
       </div>
-
+ 
       <div class="footer-contact">
         <h4><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path
               d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>Contact Us</h4>
-        <p>Email: <a href="mailto:shubhangi.23bai11165@vitbhopal.ac.in">shubhangi.23bai11165@vitbhopal.ac.in</a></p>
-        <p>Phone: +91 98765 XXXXX</p>
+        <p>Email: <a href="mailto:contact@transportco.example">contact@transportco.example</a></p>
+        <p>Phone: +91 98765 43210</p>
         <p>Address: VIT Bhopal, Madhya Pradesh, India</p>
       </div>
-
+ 
       <div class="footer-social">
         <h4><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -418,10 +456,10 @@
               <circle cx="4" cy="4" r="2" />
             </svg></a>
         </div>
-        <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.7);">Connect with us for updates and exclusive offers!
-        </p>
+        <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.7);">Connect with us for updates and exclusive
+          offers!</p>
       </div>
-
+ 
       <div class="footer-newsletter">
         <h4><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -430,10 +468,10 @@
               d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
           </svg>Newsletter</h4>
         <p>Join our mailing list to get exclusive updates, special offers, and insights into the logistics world
-          delivered
-          straight to your inbox.</p>
-        <form class="newsletter-form">
-          <input type="email" placeholder="Enter your email" required>
+          delivered straight to your inbox.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="Enter your email" required>
           <button type="submit">Subscribe <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
               viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
               stroke-linejoin="round">
@@ -441,6 +479,7 @@
               <polyline points="12 5 19 12 12 19" />
             </svg></button>
         </form>
+        <div id="newsletter-msg" role="status" aria-live="polite" style="margin-top:0.5rem; font-size:0.85rem;"></div>
       </div>
     </div>
     <!-- Legal Section -->
@@ -452,30 +491,36 @@
       <a href="cookie.html">Cookie</a>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2025 Transport Co. | All Rights Reserved. | Designed with ❤️ for Excellence</p>
+      <p>&copy; 2026 Transport Co. | All Rights Reserved. | Designed with ❤️ for Excellence</p>
     </div>
   </footer>
-
-  <button id="scrollToTopBtn" title="Scroll to Top">&#8679;</button>
+ 
+  <button id="scrollToTopBtn" title="Scroll to Top" aria-label="Scroll to top">&#8679;</button>
+ 
   <script>
     const root = document.documentElement;
     const body = document.body;
     const themeButtons = document.querySelectorAll('.theme-toggle');
-
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
     function applyTheme(theme) {
       root.setAttribute('data-theme', theme);
       body.setAttribute('data-theme', theme);
-      localStorage.setItem('moovit-theme', theme);
-
+      try {
+        localStorage.setItem('moovit-theme', theme);
+      } catch (err) {
+        // ignore storage errors (private browsing, etc.)
+      }
+ 
       themeButtons.forEach(button => {
         const icon = button.querySelector('.theme-toggle-icon');
         const darkMode = theme === 'dark';
-
+ 
         button.setAttribute('aria-pressed', String(darkMode));
         if (icon) icon.textContent = darkMode ? '☀️' : '🌙';
       });
     }
-
+ 
     applyTheme(root.getAttribute('data-theme') || 'light');
     themeButtons.forEach(button => {
       button.addEventListener('click', () => {
@@ -483,7 +528,7 @@
         applyTheme(nextTheme);
       });
     });
-
+ 
     // --- Mouse Spotlight Logic ---
     document.querySelectorAll('.card').forEach(card => {
       card.onmousemove = e => {
@@ -494,84 +539,114 @@
         card.style.setProperty('--mouse-y', `${y}px`);
       }
     });
-
-    // --- Cursor & Particles ---
-    //deleted
-    // Particles
-    const particles = document.getElementById('particles');
-    for (let i = 0; i < 40; i++) {
-      let p = document.createElement('div');
-      p.className = 'particle';
-      p.style.left = Math.random() * 100 + '%';
-      p.style.top = Math.random() * 100 + '%';
-      p.style.animationDelay = Math.random() * 5 + 's';
-      p.style.animationDuration = (Math.random() * 10 + 10) + 's';
-      particles.appendChild(p);
+ 
+    // --- Particles (skipped for users who prefer reduced motion) ---
+    if (!prefersReducedMotion) {
+      const particles = document.getElementById('particles');
+      for (let i = 0; i < 40; i++) {
+        let p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 5 + 's';
+        p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        particles.appendChild(p);
+      }
     }
-
+ 
     // Header Scroll
     window.addEventListener('scroll', () => {
       const header = document.getElementById('main-header');
       if (window.scrollY > 50) header.classList.add('scrolled');
       else header.classList.remove('scrolled');
     });
-
+ 
     // Mobile Menu
     const toggle = document.querySelector('.mobile-toggle');
     const menu = document.querySelector('.mobile-menu');
     toggle.addEventListener('click', () => {
-      menu.classList.toggle('active');
-      document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : 'auto';
+      const isOpen = menu.classList.toggle('active');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : 'auto';
     });
-
-    // --- Modal Logic ---
-    function closeAllModals() {
-      document.getElementById('overlay').classList.remove('active');
-      document.querySelectorAll('.service-alert, .login-modal, .signup-modal, .admin-modal').forEach(el => el.classList.remove('active'));
+ 
+    // --- Tracking helper ---
+    function goToTracking(inputId) {
+      const input = document.getElementById(inputId);
+      const id = input ? input.value.trim() : '';
+      window.location.href = id
+        ? `tracking-dashboard.html?id=${encodeURIComponent(id)}`
+        : 'tracking-dashboard.html';
+    }
+ 
+    // --- Modal Logic (single source of truth — no duplicate definitions) ---
+    window.closeAllModals = function () {
+      const overlay = document.getElementById('overlay');
+      if (overlay) overlay.classList.remove('active');
+ 
+      document.querySelectorAll('.service-alert, .login-modal, .signup-modal, .admin-modal').forEach((el) => {
+        el.classList.remove('active');
+      });
+ 
       document.body.style.overflow = 'auto';
-    }
-    function handleServiceClick() {
-      document.getElementById('overlay').classList.add('active');
-      document.getElementById('serviceAlert').classList.add('active');
+    };
+ 
+    window.openModal = function (modalId) {
+      window.closeAllModals();
+ 
+      const overlay = document.getElementById('overlay');
+      const modal = document.getElementById(modalId);
+ 
+      if (overlay) overlay.classList.add('active');
+      if (modal) modal.classList.add('active');
+ 
       document.body.style.overflow = 'hidden';
-    }
-    function closeServiceAlert() { closeAllModals(); }
-
-    function openLoginPopup(event) {
-      if (event) event.preventDefault();
-
-  closeAllModals();
-
-  document.getElementById('overlay').classList.add('active');
-  document.getElementById('loginModal').classList.add('active');
-
-  document.body.style.overflow = 'hidden';
-    }
-    function closeLoginPopup() { closeAllModals(); }
-
-    function openSignupPopup(event) {
-      if (event) event.preventDefault();
-      closeAllModals();
-      document.getElementById('overlay').classList.add('active');
-      document.getElementById('signupModal').classList.add('active');
+    };
+ 
+    window.handleServiceClick = function () {
+      window.closeAllModals();
+      const overlay = document.getElementById('overlay');
+      const serviceAlert = document.getElementById('serviceAlert');
+ 
+      if (overlay) overlay.classList.add('active');
+      if (serviceAlert) serviceAlert.classList.add('active');
+ 
       document.body.style.overflow = 'hidden';
-    }
-
-    function openAdminPopup(event) {
+    };
+ 
+    window.closeServiceAlert = function () {
+      window.closeAllModals();
+    };
+ 
+    window.openLoginPopup = function (event) {
       if (event) event.preventDefault();
-      closeAllModals();
-      document.getElementById('overlay').classList.add('active');
-      document.getElementById('adminModal').classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    // --- Backend Form Handling ---
+      window.openModal('loginModal');
+    };
+ 
+    window.closeLoginPopup = function () {
+      window.closeAllModals();
+    };
+ 
+    window.openSignupPopup = function (event) {
+      if (event) event.preventDefault();
+      window.openModal('signupModal');
+    };
+ 
+    window.closeSignupPopup = function () {
+      window.closeAllModals();
+    };
+ 
+    window.openAdminPopup = function (event) {
+      if (event) event.preventDefault();
+      window.openModal('adminModal');
+    };
+ 
     document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeAllModals();
-  }
-});
-
+      if (e.key === 'Escape') {
+        window.closeAllModals();
+      }
+    });
+ 
     // Login Validation
     const loginForm = document.getElementById('login-form-popup');
     if (loginForm) {
@@ -580,35 +655,43 @@
         const email = document.getElementById('popup-email').value.trim();
         const password = document.getElementById('popup-password').value;
         const errorMsg = document.getElementById('popup-error-msg');
+        errorMsg.style.color = '';
         errorMsg.textContent = '';
-
+ 
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailPattern.test(email)) {
           errorMsg.textContent = 'Please enter a valid email address.';
           return;
         }
-
-        // Simulating submission
+        if (!password) {
+          errorMsg.textContent = 'Please enter your password.';
+          return;
+        }
+ 
+        // NOTE: This is a front-end-only simulation. Wire this up to a real
+        // authentication endpoint (see /backend) before shipping to production.
         const submitBtn = this.querySelector('.login-submit-btn');
         submitBtn.textContent = 'Logging in...';
         submitBtn.disabled = true;
-        setTimeout(() => { window.location.href = '#'; }, 1000);
+        setTimeout(() => {
+          submitBtn.textContent = 'Login';
+          submitBtn.disabled = false;
+        }, 1000);
       });
     }
-
+ 
     // Signup Validation
     const signupForm = document.getElementById('signup-form-popup');
     if (signupForm) {
       signupForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const name = document.getElementById('signup-name').value.trim();
-        const email = document.getElementById('signup-email').value.trim();
         const password = document.getElementById('signup-password').value;
         const confirmPassword = document.getElementById('signup-confirm-password').value;
         const agreeTerms = document.getElementById('terms-checkbox').checked;
         const errorMsg = document.getElementById('signup-error-msg');
+        errorMsg.style.color = '';
         errorMsg.textContent = '';
-
+ 
         if (!agreeTerms) {
           errorMsg.textContent = 'Please agree to the Terms.';
           return;
@@ -617,130 +700,66 @@
           errorMsg.textContent = 'Passwords do not match.';
           return;
         }
-
+ 
+        // NOTE: Front-end-only simulation — connect to a real signup endpoint.
         const submitBtn = this.querySelector('.signup-submit-btn');
         submitBtn.textContent = 'Creating Account...';
         submitBtn.disabled = true;
         setTimeout(() => {
-          closeAllModals();
-          openLoginPopup();
-          document.getElementById('popup-error-msg').style.color = '#10b981';
-          document.getElementById('popup-error-msg').textContent = 'Account created!';
+          submitBtn.textContent = 'Create Account';
+          submitBtn.disabled = false;
+          window.closeAllModals();
+          window.openLoginPopup();
+          const loginError = document.getElementById('popup-error-msg');
+          loginError.style.color = '#10b981';
+          loginError.textContent = 'Account created! Please log in.';
         }, 1500);
       });
     }
-
+ 
     // Admin Validation
+    // SECURITY NOTE: Admin credentials must never be checked client-side —
+    // anyone can read this script and log in. This should call a real
+    // authenticated backend endpoint (see /backend). Left as a clearly
+    // marked stub rather than a hardcoded credential check.
     const adminForm = document.getElementById('admin-form-popup');
     if (adminForm) {
       adminForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const adminId = document.getElementById('admin-id').value.trim();
-        const password = document.getElementById('admin-password').value;
         const errorMsg = document.getElementById('admin-error-msg');
-
-        if (adminId === 'admin' && password === 'transport2024') {
-          const submitBtn = this.querySelector('.admin-submit-btn');
-          submitBtn.textContent = 'Accessing...';
-          submitBtn.disabled = true;
-          setTimeout(() => { alert('Access Granted'); closeAllModals(); }, 1000);
-        } else {
-          errorMsg.textContent = 'Invalid Admin credentials.';
-        }
+        errorMsg.textContent = 'Admin login is not yet connected to a backend. ' +
+          'This form is a placeholder — see /backend for the auth API to integrate.';
       });
     }
-
+ 
+    // Newsletter (no backend yet — gives real feedback instead of silently reloading)
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const msg = document.getElementById('newsletter-msg');
+        msg.textContent = 'Thanks for subscribing! (Newsletter backend not yet connected.)';
+        this.reset();
+      });
+    }
+ 
     // Loading
     window.addEventListener('load', () => {
       document.querySelectorAll('.loading').forEach((el, i) => {
         setTimeout(() => el.classList.add('loaded'), i * 200);
       });
     });
+ 
     window.onscroll = function () {
-      const btn = document.getElementById("scrollToTopBtn");
-      if (window.scrollY > 300) {
-        btn.style.display = "block";
-      } else {
-        btn.style.display = "none";
-      }
+      const btn = document.getElementById('scrollToTopBtn');
+      btn.style.display = window.scrollY > 300 ? 'block' : 'none';
     };
-
-    document.getElementById("scrollToTopBtn").onclick = function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-  </script>
-
-  <script>
-    window.closeAllModals = function () {
-      const overlay = document.getElementById('overlay');
-      if (overlay) {
-        overlay.classList.remove('active');
-      }
-
-      document.querySelectorAll('.service-alert, .login-modal, .signup-modal, .admin-modal').forEach((el) => {
-        el.classList.remove('active');
-      });
-
-      document.body.style.overflow = 'auto';
-    };
-
-    window.openModal = function (modalId) {
-      window.closeAllModals();
-
-      const overlay = document.getElementById('overlay');
-      const modal = document.getElementById(modalId);
-
-      if (overlay) {
-        overlay.classList.add('active');
-      }
-
-      if (modal) {
-        modal.classList.add('active');
-      }
-
-      document.body.style.overflow = 'hidden';
-    };
-
-    window.handleServiceClick = function () {
-      window.closeAllModals();
-      const overlay = document.getElementById('overlay');
-      const serviceAlert = document.getElementById('serviceAlert');
-
-      if (overlay) {
-        overlay.classList.add('active');
-      }
-
-      if (serviceAlert) {
-        serviceAlert.classList.add('active');
-      }
-
-      document.body.style.overflow = 'hidden';
-    };
-
-    window.closeServiceAlert = function () {
-      window.closeAllModals();
-    };
-
-    window.openLoginPopup = function () {
-      window.openModal('loginModal');
-    };
-
-    window.closeLoginPopup = function () {
-      window.closeAllModals();
-    };
-
-    window.closeSignupPopup = function () {
-      window.closeAllModals();
-    };
-
-    window.openSignupPopup = function () {
-      window.openModal('signupModal');
-    };
-
-    window.openAdminPopup = function () {
-      window.openModal('adminModal');
+ 
+    document.getElementById('scrollToTopBtn').onclick = function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     };
   </script>
 </body>
-
+ 
 </html>
+
