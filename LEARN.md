@@ -47,21 +47,33 @@ Road accidents, poor navigation, and limited accessibility tools remain a challe
 ---
 
 ## 📂 Project Structure
-```bash
+
+```text
 MooVit/
-├── backend/ # API and detection logic
-│ ├── app.py # Main server
-│ ├── detection/ # YOLO model scripts
-│ ├── utils/ # Helper functions
-│ └── requirements.txt # Backend dependencies
-├── frontend/ # Web interface
-│ ├── index.html
-│ ├── static/ # CSS, JS, assets
-│ └── scripts/ # Frontend logic
-├── data/ # Hazard zones, routes, known faces
-├── models/ # Pre-trained YOLO weights
-└── README.md # Project overview
+├── .github/                     # GitHub workflows and templates
+├── backend/                     # Python backend services
+│   ├── app.py
+│   ├── tracking_api.py
+│   └── requirements.txt
+├── Chatbot/                     # Chatbot module
+├── FoodStall_and_hotels/        # Food stalls and hotels feature
+├── live-detection/              # Live detection pages
+├── Public transportation/       # Public transportation feature
+├── Routes/                      # Route planning
+├── Safety and awareness/        # Safety awareness pages
+├── Schedule/                    # Schedule feature
+├── sharingcab/                  # Sharing cab feature
+├── sharp-detection/             # Sharp object detection
+├── Shipments/                   # Shipment tracking
+├── Vehicles/                    # Vehicle pages
+├── index.html                   # Landing page
+├── styles.css                   # Main stylesheet
+├── script.js                    # Main JavaScript
+└── LEARN.md                     # Project documentation
 ```
+
+> **Note:** The current frontend consists of HTML, CSS, and JavaScript files located at the project root together with feature-specific directories. The backend is located in the `backend/` directory.
+
 
 # 🏁 Getting Started with MooVit
 
@@ -94,7 +106,7 @@ python app.py
 
 ## 🔹 Open the Frontend
 
-Deploy the `frontend/` directory on Vercel or run a local static server for the frontend.
+Open `index.html` directly in your browser for local development, or serve the repository root using a local static server. Feature-specific pages are organized into their respective directories.
 
 ---
 
@@ -150,15 +162,11 @@ Explore the `backend/detection/` folder for model scripts and `frontend/scripts/
 - The Hazard Database stores risky locations for future predictions.  
 
 ---
+
 ## 💡 Want to Learn More?
 
-Curious about the inner workings — like how **real-time object detection models**, **voice alert systems**, or **route optimization algorithms** tie together?  
-Dive into the code and documentation within the backend and frontend folders to explore how **MooVit** makes roads safer and smarter!
+Curious about the inner workings—like real-time object detection, voice alert systems, or route optimization?
+
+Explore the `backend/` directory together with the project's feature-specific directories and frontend source files to learn how MooVit makes roads safer and smarter.
 
 Thank you for being part of MooVit — helping make roads safer and mobility smarter for everyone!
-
-
-
-
-
-
