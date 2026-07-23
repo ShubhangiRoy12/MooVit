@@ -8,6 +8,7 @@ vehicle locations, ETA calculations, and route information.
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 import random
+import copy
 from datetime import datetime, timedelta
 
 app = Flask(__name__)
@@ -190,7 +191,7 @@ def track_shipment(shipment_id):
             "available_ids": list(SHIPMENTS_DB.keys())
         }), 404
     
-    data = SHIPMENTS_DB[shipment_id].copy()
+    data = copy.deepcopy(SHIPMENTS_DB[shipment_id])
     
     # Add route information
     if shipment_id in SHIPMENT_ROUTES:
@@ -206,8 +207,10 @@ def track_shipment(shipment_id):
         data['eta_minutes'] = max(0, data['eta_minutes'] - random.randint(1, 3))
         
         # Update progress
-        total_time = 180  # Total expected minutes
-        data['progress'] = min(95, int((1 - data['eta_minutes'] / total_time) * 100))
+        entry = SHIPMENTS_DB[shipment_id]
+        progress_pct = entry['progress'] / 100
+        total_time = entry['eta_minutes'] / (1 - progress_pct) if progress_pct < 1 else entry['eta_minutes'] + 60
+        data['progress'] = min(95, max(0, int((1 - data['eta_minutes'] / total_time) * 100)))
         
         # Random speed variation
         data['speed'] = random.randint(65, 95)
