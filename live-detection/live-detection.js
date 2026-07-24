@@ -14,6 +14,21 @@ let isStarting = false;
 // Track the active stream so we can stop it on retry.
 let activeStream = null;
 
+function announce(text) {
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = 'en-US';
+    window.speechSynthesis.speak(msg);
+}
+
+function withTimeout(promise, ms) {
+    let timer;
+    const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('timeout')), ms);
+    });
+    return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 function showError(type) {
     // Remove any existing error message.
     const old = document.getElementById('camera-error');
@@ -41,7 +56,12 @@ function showError(type) {
     } else if (type === 'model') {
         heading = 'Detection model failed to load';
         message = 'The object detection model could not be downloaded. Check your internet connection and try again.';
+    } else if (type === 'timeout') {
+        heading = 'Taking longer than expected';
+        message = 'Detection is taking longer than usual to start. Please check your connection and try again.';
     }
+
+    announce(heading + '. ' + message);
 
     box.innerHTML =
         '<div class="error-icon">&#9888;</div>' +
@@ -63,8 +83,9 @@ function showLoading() {
     el.innerHTML =
         '<div class="spinner"></div>' +
         '<p>Loading detection model...</p>';
-
+    
     wrapper.appendChild(el);
+    announce('MooVit is starting. Please wait while the detection system loads.');
 }
 
 function hideLoading() {
@@ -113,12 +134,12 @@ async function start() {
     // Load the COCO-SSD model, or reuse the cached one.
     if (!cachedModel) {
         try {
-            cachedModel = await cocoSsd.load();
+            cachedModel = await withTimeout(cocoSsd.load(), 15000);
         } catch (err) {
             console.error('Model load failed:', err);
             hideLoading();
             isStarting = false;
-            showError('model');
+            showError(err.message === 'timeout' ? 'timeout' : 'model');
             return;
         }
     }
@@ -126,13 +147,15 @@ async function start() {
     // Request camera access.
     let stream;
     try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        stream = await withTimeout(navigator.mediaDevices.getUserMedia({ video: true }), 15000);
     } catch (err) {
         console.error('Camera error:', err);
         hideLoading();
         isStarting = false;
 
-        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+        if (err.message === 'timeout') {
+            showError('timeout');
+        } else if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
             showError('denied');
         } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
             showError('not-found');
@@ -158,6 +181,7 @@ async function start() {
         canvas.height = video.videoHeight;
         // Start the detection loop.
         detectFrame();
+        announce('MooVit is ready. Detection is now active.');
     };
 
     async function detectFrame() {
