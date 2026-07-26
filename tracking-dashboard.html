@@ -446,22 +446,25 @@
 
         // Update Stats Grid
         function updateStats(shipment) {
+            const speed = shipment.currentSpeed ?? (shipment.status === 'in-transit' ? 85 : 0);
+            const distance = shipment.totalDistance ?? '1,247';
+            const driverStatus = shipment.status === 'delivered' ? '✅ Delivered' : (shipment.status === 'pending' ? '⏳ Pending' : '🟢 Active');
             const statsHtml = `
                 <div class="stat-card">
-                    <div class="stat-title">Total Distance</div>
-                    <div class="stat-value">1,247 <span class="stat-unit">km</span></div>
+                    <div class="stat-title">Shipment ID</div>
+                    <div class="stat-value" style="font-size:1.4rem">${shipment.id} <span class="stat-unit"></span></div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-title">Current Speed</div>
-                    <div class="stat-value">85 <span class="stat-unit">km/h</span></div>
+                    <div class="stat-value">${speed} <span class="stat-unit">km/h</span></div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-title">Fuel Efficiency</div>
-                    <div class="stat-value">8.2 <span class="stat-unit">km/l</span></div>
+                    <div class="stat-title">Weight</div>
+                    <div class="stat-value">${shipment.weight} <span class="stat-unit"></span></div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-title">Driver Status</div>
-                    <div class="stat-value">🟢 Active</div>
+                    <div class="stat-value">${driverStatus}</div>
                 </div>
             `;
             document.getElementById('statsGrid').innerHTML = statsHtml;
@@ -625,6 +628,7 @@
             // Start simulation for in-transit shipments
             if (currentShipment.status === 'in-transit') {
                 if (animationInterval) clearInterval(animationInterval);
+                startMovementSimulation(currentShipment);
             }
         }
 
