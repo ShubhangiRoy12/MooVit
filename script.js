@@ -347,8 +347,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 11. Performance Monitoring
     function logPerformance() {
-        if (performance.navigation) {
-            const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+        const navEntries = performance.getEntriesByType('navigation');
+        if (navEntries.length > 0) {
+            const navEntry = navEntries[0];
+            const loadTime = navEntry.loadEventEnd - navEntry.startTime;
             console.log(`Page load time: ${loadTime}ms`);
         }
     }
