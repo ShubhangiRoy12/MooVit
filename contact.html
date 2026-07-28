@@ -920,12 +920,13 @@
             body: JSON.stringify(payload)
           });
 
-          const data = await res.json().catch(() => null);
-
           if (!res.ok) {
+            const data = await res.json().catch(() => null);
             const errMsg = (data && data.message) ? data.message : 'Server error';
             throw new Error(errMsg);
           }
+
+          const data = await res.json();
 
           if (data && data.success === false && data.errors) {
             Object.keys(data.errors).forEach(field => {
