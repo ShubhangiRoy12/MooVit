@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const text = stat.textContent;
         const numbers = text.match(/\d+/);
         if (numbers) {
-            const finalValue = parseInt(numbers[0]);
+            const finalValue = parseInt(numbers[0], 10);
             if (finalValue > 10) { // Only animate larger numbers
                 stat.textContent = text.replace(numbers[0], '0');
                 
