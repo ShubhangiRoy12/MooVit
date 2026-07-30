@@ -118,8 +118,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   
   function updateRoutePreview() {
-    const distance = parseInt(document.getElementById('distance').value) || 0;
-    const avgSpeed = parseInt(document.getElementById('avgSpeed').value) || 60;
+    const distance = parseInt(document.getElementById('distance', 10).value) || 0;
+    const avgSpeed = parseInt(document.getElementById('avgSpeed', 10).value) || 60;
     const origin = document.getElementById('origin').value;
     const destination = document.getElementById('destination').value;
     
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const speedSelect = document.getElementById('calcSpeed');
     const customSpeed = parseFloat(document.getElementById('customSpeed').value);
     const trafficFactor = parseFloat(document.getElementById('trafficFactor').value);
-    const stops = parseInt(document.getElementById('calcStops').value) || 0;
+    const stops = parseInt(document.getElementById('calcStops', 10).value) || 0;
     
     if (!distance || distance <= 0) {
       showAlert('Please enter a valid distance', 'warning');
@@ -245,8 +245,8 @@ document.addEventListener('DOMContentLoaded', () => {
       origin: document.getElementById('origin').value.trim(),
       destination: document.getElementById('destination').value.trim(),
       status: document.getElementById('status').value,
-      distance: parseInt(document.getElementById('distance').value),
-      avgSpeed: parseInt(document.getElementById('avgSpeed').value),
+      distance: parseInt(document.getElementById('distance', 10).value),
+      avgSpeed: parseInt(document.getElementById('avgSpeed', 10).value),
       vehicleType: document.getElementById('vehicleType').value,
       startTime: document.getElementById('startTime').value,
       priority: document.getElementById('priority').value,
