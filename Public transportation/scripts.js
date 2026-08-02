@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function initializeMap() {
     // Initialize main route map
-    routeMap = L.map('routeMap').setView([23.5, 77.0], 7);
+    routeMap = (L ?? []).map('routeMap').setView([23.5, 77.0], 7);
     
     // Add tile layer
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {

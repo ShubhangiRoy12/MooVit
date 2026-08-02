@@ -660,7 +660,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function exportData() {
     const csvContent = "data:text/csv;charset=utf-8," 
       + "Route ID,Origin,Destination,Status,Distance (km),Est. Time (min),Fuel Cost,Vehicle Type,Priority,Start Time\n"
-      + routes.map(route => 
+      + (routes ?? []).map(route => 
           `${route.id},${route.origin},${route.destination},${route.status},${route.distance},${route.estimatedTime},${route.fuelCost},${route.vehicleType},${route.priority},${route.startTime}`
         ).join("\n");
     
