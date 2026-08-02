@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     'hover:border-blue-300', 'transition-all', 'duration-200', 'text-sm'
                 );
                 
-                questionBtn.textContent = item.question.charAt(0).toUpperCase() + item.question.slice(1);
+                questionBtn.textContent = item.question[0].toUpperCase() + item.question.slice(1);
                 questionBtn.addEventListener('click', () => {
                     addMessage('user', item.question);
                     getBotResponse(item.question);
@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'hover:border-blue-400', 'transition-all', 'duration-200', 'text-sm'
             );
             
-            questionBtn.innerHTML = `<span class="font-medium">${item.question.charAt(0).toUpperCase() + item.question.slice(1)}</span>`;
+            questionBtn.innerHTML = `<span class="font-medium">${item.question[0].toUpperCase() + item.question.slice(1)}</span>`;
             questionBtn.addEventListener('click', () => {
                 addMessage('user', item.question);
                 getBotResponse(item.question);
