@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function initializeMap() {
     // Initialize main route map
-    routeMap = L.map('routeMap').setView([23.5, 77.0], 7);
+    routeMap = (L ?? []).map('routeMap').setView([23.5, 77.0], 7);
     
     // Add tile layer
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -362,7 +362,7 @@ function selectRoute(routeElement) {
         selectedItems.push({
             element: routeElement,
             type: isTrainRoute ? 'train' : 'bus',
-            price: parseInt(routeElement.dataset.price)
+            price: parseInt(routeElement.dataset.price, 10)
         });
         
         if (isTrainRoute) {
@@ -417,13 +417,13 @@ function filterRoutesBySafety(safetyLevel) {
         // Apply filter based on safety level
         if (safetyLevel === 'High Safety') {
             // Show premium routes (higher prices typically mean better safety)
-            const price = parseInt(item.dataset.price);
+            const price = parseInt(item.dataset.price, 10);
             if (price < 100) {
                 item.style.opacity = '0.5';
             }
         } else if (safetyLevel === 'Low Safety') {
             // Show budget routes
-            const price = parseInt(item.dataset.price);
+            const price = parseInt(item.dataset.price, 10);
             if (price > 200) {
                 item.style.opacity = '0.5';
             }
@@ -532,8 +532,8 @@ function sortRoutesByPrice() {
         
         // Sort by price
         routeItems.sort((a, b) => {
-            const priceA = parseInt(a.dataset.price);
-            const priceB = parseInt(b.dataset.price);
+            const priceA = parseInt(a.dataset.price, 10);
+            const priceB = parseInt(b.dataset.price, 10);
             return priceA - priceB;
         });
         
@@ -590,7 +590,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Add real-time route updates simulation
 function simulateRealTimeUpdates() {
-    setInterval(() => {
+    clearInterval(window.__iv); window.__iv = setInterval(() => {
         // Randomly update safety scores
         const safetyChart = Chart.getChart('safetyChart');
         if (safetyChart) {

@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const text = stat.textContent;
         const numbers = text.match(/\d+/);
         if (numbers) {
-            const finalValue = parseInt(numbers[0]);
+            const finalValue = parseInt(numbers[0], 10);
             if (finalValue > 10) { // Only animate larger numbers
                 stat.textContent = text.replace(numbers[0], '0');
                 
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Update stats every 30 seconds
-    setInterval(updateLiveStats, 30000);
+    clearInterval(window.__iv); window.__iv = setInterval(updateLiveStats, 30000);
 
     // 8. Keyboard Navigation Support
     document.addEventListener('keydown', (e) => {
