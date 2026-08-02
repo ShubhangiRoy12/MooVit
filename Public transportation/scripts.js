@@ -590,7 +590,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Add real-time route updates simulation
 function simulateRealTimeUpdates() {
-    setInterval(() => {
+    clearInterval(window.__iv); window.__iv = setInterval(() => {
         // Randomly update safety scores
         const safetyChart = Chart.getChart('safetyChart');
         if (safetyChart) {
