@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   
   function updateRoutePreview() {
-    const distance = parseInt(document.getElementById('distance').value) || 0;
+    const distance = parseInt(document.getElementById('distance', 10).value) || 0;
     const avgSpeed = parseInt(document.getElementById('avgSpeed').value) || 60;
     const origin = document.getElementById('origin').value;
     const destination = document.getElementById('destination').value;

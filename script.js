@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Update stats every 30 seconds
-    setInterval(updateLiveStats, 30000);
+    clearInterval(window.__interval); window.__interval = setInterval(updateLiveStats, 30000);
 
     // 8. Keyboard Navigation Support
     document.addEventListener('keydown', (e) => {
