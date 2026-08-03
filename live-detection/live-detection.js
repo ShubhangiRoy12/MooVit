@@ -43,7 +43,7 @@ function showError(type) {
         message = 'The object detection model could not be downloaded. Check your internet connection and try again.';
     }
 
-    box.innerHTML =
+    box.textContent =
         '<div class="error-icon">&#9888;</div>' +
         '<h3>' + heading + '</h3>' +
         '<p>' + message + '</p>' +
