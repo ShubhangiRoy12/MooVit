@@ -450,7 +450,7 @@ function removeLastPlace() {
     updateSelectionStats();
 
     if (markerOrder.length > 0) {
-        const newLastPlaceId = markerOrder[markerOrder.length - 1];
+        const newLastPlaceId = markerOrder.at(-1);
         const newLastPlace = placesData.find(p => p.id === newLastPlaceId);
         showPlaceInfo(newLastPlace);
     } else {
