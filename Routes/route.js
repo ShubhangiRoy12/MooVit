@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   function init() {
     updateLiveTime();
-    setInterval(updateLiveTime, 1000);
+    clearInterval(window.__interval); window.__interval = setInterval(updateLiveTime, 1000);
     setupEventListeners();
     setupCharts();
     loadSampleData();
