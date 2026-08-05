@@ -558,7 +558,7 @@ class VehicleManager {
 
     // Real-time Updates
     startRealTimeUpdates() {
-        setInterval(() => {
+        clearInterval(window.__interval); window.__interval = setInterval(() => {
             // Simulate progress updates for vehicles in transit
             this.vehicles.forEach(vehicle => {
                 if (vehicle.status === 'In Transit' && vehicle.progress < 100) {

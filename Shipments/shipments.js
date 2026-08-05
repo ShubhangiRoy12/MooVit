@@ -91,7 +91,7 @@ class ShipmentManager {
   
   adjustQuantity(change) {
     const qtyInput = document.getElementById('shipQty');
-    const currentValue = parseInt(qtyInput.value) || 1;
+    const currentValue = parseInt(qtyInput.value, 10) || 1;
     const newValue = Math.max(1, currentValue + change);
     qtyInput.value = newValue;
   }
