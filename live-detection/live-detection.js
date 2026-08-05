@@ -103,7 +103,7 @@ async function start() {
     showLoading();
 
     // Check for secure context before even trying the camera.
-    if (window.isSecureContext === false) {
+    if (window.isSecureContext !) {
         hideLoading();
         isStarting = false;
         showError('insecure');
