@@ -457,8 +457,60 @@
   </footer>
 
   <button id="scrollToTopBtn" title="Scroll to Top">&#8679;</button>
+  <button id="sos-btn" class="sos-button" onclick="triggerSOS()" aria-label="Send SOS emergency alert to your emergency contacts"> 🆘 SOS </button>
+  
   <script>
+    // --- SOS Logic ---
+    function saveEmergencyContact(name, phone, index) {
+      const contacts = JSON.parse(localStorage.getItem('moovit-sos-contacts') || '[]');
+      contacts[index] = { name, phone };
+      localStorage.setItem('moovit-sos-contacts', JSON.stringify(contacts));
+    }
+
+    function getEmergencyContacts() {
+      return JSON.parse(localStorage.getItem('moovit-sos-contacts') || '[]');
+    }
+
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utterance);
+    }
+
+    async function triggerSOS() {
+      const confirmed = confirm("Send SOS alert to your emergency contacts?");
+      if (!confirmed) return;
+
+      // Get current GPS coordinates
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const mapsUrl = `https://maps.google.com/?q=${lat},${lon}`;
+
+        const contacts = getEmergencyContacts();
+        if (!contacts.length) {
+          alert("No emergency contacts set. Please add contacts in Settings.");
+          return;
+        }
+
+        // Send via backend
+        try {
+          await fetch('/api/sos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contacts, lat, lon, mapsUrl })
+          });
+          speak("SOS alert sent to your emergency contacts with your location.");
+        } catch (error) {
+          console.error("SOS failed:", error);
+          alert("Failed to send SOS.");
+        }
+      }, () => {
+        speak("Could not get your location. Please enable GPS and try again.");
+      });
+    }
+
     const root = document.documentElement;
+
     const body = document.body;
     const themeButtons = document.querySelectorAll('.theme-toggle');
 

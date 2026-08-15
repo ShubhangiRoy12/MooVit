@@ -463,3 +463,26 @@ footer {
         width: 100%;
     }
 }
+
+/* --- SOS Button --- */
+.sos-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #e53e3e;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: bold;
+  padding: 16px 24px;
+  border-radius: 50px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(229, 62, 62, 0.5);
+  cursor: pointer;
+  z-index: 9999;
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229,62,62,0.5); }
+  50%       { box-shadow: 0 0 0 12px rgba(229,62,62,0);  }
+}
