@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../favicon.png">
+    <title>Emergency SOS Contacts</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Emergency SOS</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Back to Safety</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="content-section">
+        <h2>Manage Emergency Contacts</h2>
+        <div id="contacts-form">
+            <div class="contact-input">
+                <input type="text" id="name0" placeholder="Name 1">
+                <input type="tel" id="phone0" placeholder="Phone 1">
+            </div>
+            <div class="contact-input">
+                <input type="text" id="name1" placeholder="Name 2">
+                <input type="tel" id="phone1" placeholder="Phone 2">
+            </div>
+            <div class="contact-input">
+                <input type="text" id="name2" placeholder="Name 3">
+                <input type="tel" id="phone2" placeholder="Phone 3">
+            </div>
+            <button onclick="saveContacts()">Save Contacts</button>
+        </div>
+    </section>
+
+    <script>
+        function saveContacts() {
+            const contacts = [];
+            for (let i = 0; i < 3; i++) {
+                const name = document.getElementById('name' + i).value;
+                const phone = document.getElementById('phone' + i).value;
+                if (name && phone) contacts.push({ name, phone });
+            }
+            localStorage.setItem('moovit-sos-contacts', JSON.stringify(contacts));
+            alert('Contacts saved!');
+        }
+
+        function loadContacts() {
+            const contacts = JSON.parse(localStorage.getItem('moovit-sos-contacts') || '[]');
+            contacts.forEach((contact, i) => {
+                if (i < 3) {
+                    document.getElementById('name' + i).value = contact.name;
+                    document.getElementById('phone' + i).value = contact.phone;
+                }
+            });
+        }
+        loadContacts();
+    </script>
+</body>
+</html>
