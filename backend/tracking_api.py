@@ -7,6 +7,7 @@ vehicle locations, ETA calculations, and route information.
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+import copy
 import random
 from datetime import datetime, timedelta
 
@@ -190,7 +191,9 @@ def track_shipment(shipment_id):
             "available_ids": list(SHIPMENTS_DB.keys())
         }), 404
     
-    data = SHIPMENTS_DB[shipment_id].copy()
+    # Deep copy so simulated updates never mutate SHIPMENTS_DB
+    # (shallow .copy() shares the nested 'location' dict)
+    data = copy.deepcopy(SHIPMENTS_DB[shipment_id])
     
     # Add route information
     if shipment_id in SHIPMENT_ROUTES:
