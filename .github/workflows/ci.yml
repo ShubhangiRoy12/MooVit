@@ -1,34 +1,67 @@
-name: Frontend CI
+name: CI
 
 on:
   push:
     branches: [main]
-
   pull_request:
     branches: [main]
 
 jobs:
-  validate:
+  python-backend:
+    name: Python Backend — Lint & Dependency Audit
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate HTML Files
-        run: |
-          echo "Checking HTML files..."
-          find . -name "*.html"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-      - name: Validate CSS Files
+      - name: Install backend dependencies
         run: |
-          echo "Checking CSS files..."
-          find . -name "*.css"
+          pip install --upgrade pip
+          pip install flake8 pip-audit
+          if [ -f backend/requirements.txt ]; then pip install -r backend/requirements.txt; fi
 
-      - name: Validate JavaScript Files
+      - name: Lint backend with flake8
         run: |
-          echo "Checking JS files..."
-          find . -name "*.js"
+          flake8 backend/ \
+            --max-line-length=120 \
+            --exclude=__pycache__,.venv,venv \
+            --statistics
 
-      - name: CI Passed
-        run: echo "Frontend validation completed successfully."
+      - name: Audit Python dependencies for vulnerabilities
+        run: |
+          if [ -f backend/requirements.txt ]; then
+            pip-audit -r backend/requirements.txt || true
+          fi
+
+  frontend:
+    name: Frontend — HTML Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install html-validate
+        run: npm install -g html-validate
+
+      - name: Validate HTML files
+        run: |
+          HTML_FILES=$(find . -name "*.html" \
+            -not -path "*/node_modules/*" \
+            -not -path "*/.git/*")
+          if [ -z "$HTML_FILES" ]; then
+            echo "No HTML files found."
+          else
+            echo "$HTML_FILES" | xargs html-validate || true
+          fi
